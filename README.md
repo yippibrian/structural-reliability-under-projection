@@ -4,7 +4,7 @@ AI systems can fail not only because they reason incorrectly, but because they r
 
 For example, an incident summary may identify a log archive without containing the event sequence needed to establish a cause. Retrieving the records can improve the evidence, but the records do not by themselves authorize a rollback. The assistant can still summarize known facts and prepare a conditional investigation plan while an action remains pending. This hypothetical example illustrates the difference between evidence, permission, and useful continuation.
 
-The framework is concerned with both unsupported claims and unnecessary withholding: it asks which specific operations are supported and permitted, not whether the system should generally be more cautious. An observer may lack enough information to determine why an answer failed, so a status diagnosis can itself remain uncertain.
+The framework is concerned with both unsupported claims and unsupported restriction: incorrectly treating a permitted operation as blocked differs from choosing another permitted operation because of cost, priority, or competing objectives. It seeks fidelity to warrant, not maximum caution or maximum action. An observer may lack enough information to determine why an answer failed, so a status diagnosis can itself remain uncertain.
 
 This repository contains the standalone paper:
 
