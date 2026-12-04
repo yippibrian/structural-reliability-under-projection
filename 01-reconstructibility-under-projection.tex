@@ -30,11 +30,9 @@ Representational Loss, Reconstructibility, and Admissibility}
 \maketitle
 
 \begin{abstract}
-AI systems reason and act from compressed representations such as prompts, summaries, retrieved passages, logs, metrics, memory, and policy artifacts. Such representations may collapse distinctions required by downstream claims while leaving those claims locally coherent. This paper characterizes that failure as query-relative representational loss rather than ordinary inference error. For a projection \(P:S\rightarrow R\), a query is identifiable only when states collapsed by \(P\) do not require different answers.
+AI systems reason and act from compressed representations such as summaries, logs, retrieved passages, and policy artifacts. A representation can omit a distinction required by a claim while leaving the claim fluent and even accidentally correct. This paper asks what a reasoner is licensed to infer or do when that distinction is directly available, recoverable through a bounded procedure, merely traceable, or not adequately located. It distinguishes query-relative representational loss from inference error and treats dependency status as an interface between available support and possible continuations.
 
-The paper introduces dependency status as a thin operational interface between projected representation and epistemic operation. Preserved, reconstructible, traceable, and opaque status arise from a gated recovery--attribution construction. Under explicit surjectivity, status-sufficiency, and fiber-separation assumptions, these four statuses are exactly the behavioral equivalence classes induced by a declared base licensing relation; three nested capability thresholds make the partition explicit, and the existence of operations witnessing those thresholds provides a concrete sufficient condition for fiber separation. Across a status-separating family of contexts, no proper quotient preserves the same portable licensing behavior.
-
-Dependency status constrains epistemic licensing; operational validity separately constrains permission; and a compliant selection policy prescribes from their intersection while actual selection remains observed behavior. This separation distinguishes representation insufficiency, assessment failure, reporting failure, and action-governance failure, while unsupported promotion names the more general pattern in which a downstream role or operation acquires stronger support than the representation supplies. The resulting framework treats dependency status as a bounded cybernetic control interface: changes in represented support should change the operation or response form prescribed for the reasoner without implying perfect diagnosis, behavioral compliance, convergence, or self-certification.
+The four statuses arise from a gated recovery--attribution construction. Under stated sufficiency, separation, and surjectivity assumptions they form the behavioral classes of a declared licensing relation; portable minimality holds only across a suitably status-separating family of contexts. Support for an inference is distinct from permission to act, a policy's prescribed choice, and the operation a system actually selects. The resulting account supports qualified answers, targeted recovery, and useful work alongside appropriate withholding. It does not guarantee complete dependency discovery, correct status assessment, behavioral compliance, or self-certification.
 \end{abstract}
 
 \section{Introduction: From Representational Support to Licensed Operation}
@@ -59,7 +57,7 @@ The architecture can be summarized as
 
 A projected representation may preserve a required distinction directly, make it recoverable through a bounded procedure, retain only an accountable trace to unavailable support, or fail to preserve even an adequate dependency trail. These conditions are represented by the dependency statuses preserved, reconstructible, traceable, and opaque. Dependency status functions as a thin interface between heterogeneous representations and heterogeneous reasoning operations: prompts, telemetry, retrieved sources, metrics, causal models, memories, and policy artifacts may all be assessed through the same operational question of what happened to the dependency required by a proposed continuation.
 
-The downstream operations are likewise heterogeneous. Depending on represented support, a reasoner may infer directly, reconstruct, retrieve, inspect, qualify, branch over unresolved alternatives, reframe the question, route the problem, act under an explicit decision rule, defer, or refuse the requested form. The central thesis is therefore that structural insufficiency should change the available epistemic operation, not merely reduce confidence while leaving the operation unchanged.
+The downstream operations are likewise heterogeneous. Depending on represented support, a reasoner may infer directly, reconstruct, retrieve, inspect, qualify, branch over unresolved alternatives, reframe the question, route the problem, act under an explicit decision rule, defer, or refuse the requested form. The central thesis is therefore that structural insufficiency should change the available epistemic operation, not merely reduce confidence while leaving the operation unchanged. The converse matters too: an unsupported conclusion or unauthorized action may need to be withheld while a conditional answer, preparation, or other permitted work remains achievable. Structural reliability concerns both boundaries, not caution for its own sake.
 
 Dependency status does not by itself prescribe one continuation or compel a system to follow it. It constrains the epistemically licensed operation set. Operational validity then determines which licensed continuations are admissible. Selection and budget policy may prescribe among admissible continuations according to cost, expected diagnostic value, utility, urgency, policy, reversibility, and other represented decision commitments. The continuation actually selected remains observed behavior and may comply with or depart from that prescription. Accordingly,
 
@@ -124,13 +122,15 @@ For a query \(q:S\rightarrow A\), suppose instead that
 q(s_1)\neq q(s_2).
 \]
 
-The reasoner receives the same operative representation \(r\) in both cases, even though the query requires different answers. No function operating only on \(r\) can recover \(q\) correctly for both underlying states. A determinate answer therefore requires additional information, representation expansion, an explicit assumption or decision rule, or a change in answer form.
+The reasoner receives the same operative representation \(r\) in both cases, even though the query requires different answers. No function operating only on \(r\) can recover \(q\) correctly for both underlying states. A determinate answer therefore requires additional information, representation expansion, an explicit assumption or decision rule, or a change in answer form. This is a limit on exact recovery for all collapsed states, not a prohibition on conditional conclusions, probabilistic estimates, or useful decisions. Such continuations can be appropriate when their assumptions, priors, decision rules, and applicable authority are made explicit.
 
 This failure differs from ordinary inference error. If the reasoner emits \(q(s_1)\) and the underlying state happens to be \(s_1\), the answer is factually correct, but the epistemic operation remains unsupported by the representation. The same operation would have produced the wrong answer under \(s_2\), and nothing in \(r\) distinguishes the two cases. Realized accuracy does not retroactively provide the missing structural support.
 
 Consider an AI assistant operating during a security incident. It receives a compressed summary of logs, deployment history, alerts, and recent configuration changes. The summary may be compatible with a deploy-triggered bug, a dependency outage, a configuration interaction, or telemetry loss caused by reduced logging. If the representation does not distinguish those states, naming one as the root cause is not merely a risky inference. It is a determinate attribution from an information basis that does not support one.
 
 The appropriate continuation need not be blanket abstention. The assistant may request additional telemetry, retrieve deployment or dependency records, branch over the remaining explanations, qualify the diagnosis, recommend a reversible diagnostic intervention, or act under an explicit incident policy that remains valid across the unresolved states. What it may not do is present one explanation as determined by the represented evidence when the required distinction has been projected away.
+
+\paragraph{Following the incident across decisions.} Suppose the summary identifies an archive containing event order, but its contents are not yet available. The pointer makes the missing evidence traceable; it does not establish what the archive says. If an authorized, bounded query becomes available and retrieves the relevant records, the event ordering can become available for reassessment. Those records may support a claim about timing without uniquely establishing the cause. They also do not, by themselves, authorize a production rollback. While that action remains pending, the assistant can summarize the observed evidence, identify competing explanations, and prepare a conditional investigation plan when those operations are permitted. Whether a later mitigation is allowed depends on the applicable policy and the facts then available. This hypothetical trace illustrates intended distinctions, not observed model performance; Section~\ref{subsec:incident-status-lifecycle} returns to the investigation.
 
 This example contains the paper's complete operational problem in minimal form. Projection determines what distinctions survive; dependency status constrains which epistemic operations are licensed; operational validity determines which licensed continuations are admissible; and separate budget or selection policies choose among the admissible continuations.
 
@@ -1278,7 +1278,7 @@ Admissibility bounds the available choice set. Selection and budget policies pre
 
 Classification is likewise not compulsion. The framework may classify an operation as admissible or inadmissible without guaranteeing that a reasoner will comply. An implementation may merely report the classification, encourage compliance through prompting, record violations for audit, gate selected transitions, or enforce the constraint mechanically. These are different governance strengths. The operation actually selected must therefore remain distinct from the policy-prescribed operation, the dependency-status assessment, and the admissible set induced by that assessment.
 
-Respecting these constraints does not make reasoning systems infallible. It changes the status of their failures. Unsupported claims become visible rather than hidden; ambiguity is represented rather than suppressed; correction remains tied to the information basis of the representation; and decisions under non-identifiability are marked as decisions rather than inferred conclusions.
+Respecting these constraints does not make reasoning systems infallible. When the relevant dependencies and failures are observable, the constraints can make unsupported claims, ambiguity, and correction boundaries easier to identify, and can distinguish decisions under non-identifiability from inferred conclusions. They do not ensure that every missing dependency or violation is detected.
 
 For AI reasoning systems, especially safety-critical ones, this changes what counts as a reliable answer. A reliable system should not merely be fluent, decisive, or consistent with a preferred output format. It should calibrate the form of its answer to the dependency status of the claim: direct when support is preserved, procedural when support is reconstructible, conditional when assumptions are required, trace-marked when support is external, and blocked or rerouted when the dependency is opaque.
 
@@ -1468,7 +1468,7 @@ Accordingly, the use of two components in an example should be understood as ill
 
 \subsection{Structural Role of the Requirements}
 
-Together, these requirements preserve the distinction between what is known, what can be corrected, and what has been lost. A system that satisfies them does not eliminate failure; it keeps failures detectable and keeps reasoning grounded in the structure of the representation. When they are absent, outputs may appear coherent while the reasoning process has diverged from the information available to it.
+Together, these requirements preserve the distinction between what is known, what can be corrected, and what has been lost. A system that satisfies them does not eliminate failure; it can make represented failures more detectable and tie correction more clearly to the structure available in the representation. Undetected dependencies and incorrect assessments remain possible. When they are absent, outputs may appear coherent while the reasoning process has diverged from the information available to it.
 
 \section{Diagnostic Examples}
 
@@ -1505,6 +1505,23 @@ The chosen policy must also satisfy the operational conditions of the declared r
 Some cases cannot be cleanly classified from the current representation alone. Suppose a system gives an unsupported causal explanation, but the representation does not show whether the explanation came from hidden evidence, a valid prior, or an invented assumption. From the output alone, the failure may look like representational loss, ordinary error, or unjustified decision under uncertainty.
 
 In this case, the framework does not by itself determine the correct classification. It identifies what must be made observable: whether the explanation is supported by information in the representation, by an explicit prior or decision rule, or by an unsupported assumption. This limit case is important because the framework does not eliminate projection; it specifies what additional structure must be exposed for classification to be reliable.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Alternative diagnoses of the same observed explanation. The table identifies questions for investigation, not conclusions inferred from the answer alone.}
+\begin{tabular}{p{0.25\textwidth}p{0.29\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Observation} & \textbf{Possible diagnosis} & \textbf{Evidence needed to distinguish it} \\
+\midrule
+A definite causal explanation & An available source supports it, but the source was not reported & What information was actually available and whether it supports the causal claim \\
+The same explanation & The reasoner made an error despite adequate evidence & The available evidence and the inference applied to it \\
+The same explanation & A material distinction was unavailable, or an assumption was presented as established & The operative information basis, any recovery path, and the status of the assumption \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These alternatives may overlap. A missing source cannot be presumed absent merely because the answer does not cite it; conversely, an unobserved source cannot be assumed to exist. If the available record does not resolve the alternatives, the diagnosis remains uncertain.
 
 \subsection{Summary of Behavioral Modes}
 
