@@ -2,6 +2,10 @@
 
 AI systems can fail not only because they reason incorrectly, but because they reason from compressed representations that no longer preserve the distinctions required by the claim, explanation, decision, or action being produced.
 
+For example, an incident summary may identify a log archive without containing the event sequence needed to establish a cause. Retrieving the records can improve the evidence, but the records do not by themselves authorize a rollback. The assistant can still summarize known facts and prepare a conditional investigation plan while an action remains pending. This hypothetical example illustrates the difference between evidence, permission, and useful continuation.
+
+The framework is concerned with both unsupported claims and unsupported restriction: incorrectly treating a permitted operation as blocked differs from choosing another permitted operation because of cost, priority, or competing objectives. It seeks fidelity to warrant, not maximum caution or maximum action. An observer may lack enough information to determine why an answer failed, so a status diagnosis can itself remain uncertain.
+
 This repository contains the standalone paper:
 
 **Structural Reliability Under Projection: Representational Loss, Reconstructibility, and Admissibility**
@@ -60,7 +64,7 @@ but
 q(s₁) ≠ q(s₂),
 ```
 
-then no procedure operating only on the common representation can recover the correct answer for both states. More reasoning over the same information basis cannot universally restore a distinction that the representation does not contain.
+then no procedure operating only on the common representation can recover the correct answer for both states. More reasoning over the same information basis cannot universally restore a distinction that the representation does not contain. Conditional answers, probabilistic estimates, and decisions may still be useful when their assumptions and authority are explicit.
 
 This differs from ordinary error:
 
