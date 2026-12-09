@@ -1138,16 +1138,21 @@ o\in O_{\mathrm{base}}
 \right\}.
 \]
 
-At the claim level, write
+At the claim level, retain the dependency-status profile and the additional support information needed for the operation. Denote that information by \(W\): for example, recovery witnesses, their joint resource constraints, and relevant qualifiers. Use the notation
 
 \[
-\mathcal{O}^{\mathrm{ep}}_{\eta}(\Delta)
+\mathcal{O}^{\mathrm{ep}}_{\eta}(\Delta;W)
 \]
 
-for the epistemic operation set licensed by the relevant dependency-status profile rather than by any one dependency considered in isolation. No scalar aggregation rule over the profile is assumed. A claim may have dependencies with different statuses, and an operation is licensed only when the dependencies material to that operation have the required support. The weakest status in the profile therefore need not govern every continuation; it governs those continuations that depend on it. Operational validity supplies a separate gate, formalized below.
+for the epistemic operation set under the relevant profile and support information. \(W\) is not a new status or a guarantee of assessment completeness. The dependencies material to an operation must jointly support it. Unrelated unresolved dependencies need not constrain it. Operational validity supplies a separate gate.
 
 \paragraph{Joint recovery under shared resources.}
-Suppose a continuation requires two independent missing distinctions, each recoverable by a permitted lookup costing one unit. With one unit available to the continuation, both distinctions are individually reconstructible from the initial state, but no permitted sequence recovers both. The initial statuses do not license treating their conjunction as recovered. If a single permitted one-unit lookup returns both distinctions instead, joint recovery fits the same budget. The relevant cost is that of a common recovery plan, including any shared steps, rather than the largest or the sum of the individual costs. A feasible plan licenses attempting recovery under its conditions; the resulting evidence can support the continuation only after recovery succeeds and applicability is reassessed.
+Consider two instances of the finite model with a one-unit budget. In both, the missing values are two independent bits and each is individually reconstructible. In the first instance, only separate one-unit lookups are available; after either lookup, one bit remains undetermined. In the second, a permitted one-unit common lookup returns both bits. Write \(J\) for the Boolean query of whether the pair is jointly recoverable under the declared bound. Then the two instances have
+\[
+\Delta_A=\Delta_B=(\mathsf R,\mathsf R),
+\qquad J_A=0,\qquad J_B=1.
+\]
+Taking the status vector as a projection of the two instances, Proposition~\ref{prop:projection-nonidentifiability} shows that \(J\) cannot be determined from that vector alone. Primitive completeness therefore does not establish profile-level sufficiency for joint recovery. A common recovery witness, including permissions, shared costs and interactions, is material to licensing the joint operation. This is a limit of compression to marginal statuses, not of assessing the joint query as a dependency in its own right. A feasible plan licenses an attempt under its conditions; it is not evidence already recovered.
 
 \paragraph{Successful paths and recovery guarantees.} A fixed sequence prescribes the same operations across compatible outcomes, while a contingent policy may select its next permitted operation using observed results. Under guarantee semantics, a fixed sequence or contingent policy witnesses bounded recovery only if every compatible branch determines the distinction within the declared bounds. For example, suppose the only permitted one-unit lookup returns either a complete record or an unavailable notice, and the one-unit budget is then exhausted. There is a successful path. Under this regime no policy guarantees recovery, so with an adequate source trace the distinction is traceable before lookup. A policy may still select the attempt if admissible. On success, reassess support and applicability using the returned record. On failure, the notice supports reporting that attempt and the remaining attribution. An unresolved assessment of the guarantee is distinct from a demonstrated absence of a guaranteeing policy.
 
@@ -1229,10 +1234,10 @@ Unsupported promotion therefore provides a common description of several otherwi
 
 In this section, an \emph{epistemic operation} is a reasoning or communicative move such as inference, reconstruction, qualification, or retrieval. An \emph{operational continuation} is the larger system move that may perform, communicate, or act on an epistemic result. The notation \(\mathcal O_{\eta}\) ranges over candidate continuations: \(\mathcal O^{\mathrm{ep}}_{\eta}\) retains those whose epistemic component is licensed by dependency status, while \(\mathcal O^{\mathrm{valid}}_{\eta}\) separately retains those permitted by the governing regime. A purely epistemic continuation may have a trivial operational-validity condition; an action-bearing continuation need not.
 
-Dependency status constrains epistemic licensing, but epistemic licensing is not the only condition on a continuation. In assessment context \(\eta=(\Gamma,q,R)\), the dependency-status profile determines the epistemically licensed subset
+Dependency status constrains epistemic licensing, but a bare status profile does not settle joint support. In assessment context \(\eta=(\Gamma,q,R)\), the dependency profile and associated support information constrain the epistemically licensed subset
 
 \[
-\mathcal O^{\mathrm{ep}}_{\eta}(\Delta)
+\mathcal O^{\mathrm{ep}}_{\eta}(\Delta;W)
 \subseteq
 \mathcal O_{\eta}.
 \]
@@ -1251,12 +1256,12 @@ o\in\mathcal O_{\eta}
 
 \begin{definition}[Admissible continuation]
 \label{def:admissible-continuation}
-A continuation is admissible in context \(\eta\) under dependency profile \(\Delta\) when it is both epistemically licensed and operationally valid. Thus
+A continuation is admissible in context \(\eta\) under a dependency assessment (profile \(\Delta\) and associated support information \(W\)) when it is both epistemically licensed and operationally valid. Thus
 
 \[
-\mathcal O^{\mathrm{adm}}_{\eta}(\Delta)
+\mathcal O^{\mathrm{adm}}_{\eta}(\Delta;W)
 =
-\mathcal O^{\mathrm{ep}}_{\eta}(\Delta)
+\mathcal O^{\mathrm{ep}}_{\eta}(\Delta;W)
 \cap
 \mathcal O^{\mathrm{valid}}_{\eta}.
 \]
@@ -1264,7 +1269,7 @@ A continuation is admissible in context \(\eta\) under dependency profile \(\Del
 
 The framework does not derive operational validity from dependency status. The predicate \(\operatorname{Valid}_{\Gamma}(R,o)\) is an externally parameterized, regime-relative constraint supplied by the governing environment. The representation \(R\) appears as an argument because the governing regime may evaluate validity using represented facts about authorization, resources, system state, reversibility, or execution conditions; those facts are inputs to a regime-supplied validity test, not evidence from which operational permission is inferred. The predicate may therefore represent authority, safety, resource, execution, reversibility, or other operational conditions without treating those conditions as consequences of evidential support. The two gates answer different questions. Epistemic licensing asks whether the represented dependency structure supports the proposed kind of inference, reconstruction, qualification, retrieval, or response. Operational validity asks whether the associated continuation is permitted under the declared regime. Neither gate subsumes the other.
 
-A compliant selection policy prescribes only from the admissible set. Fix an assessed dependency-status profile \(\widehat{\Delta}_{\Gamma,q,R}\). Let \(B\) denote the applicable budget or resource conditions and let \(\Pi\) denote the declared selection policy. Write \(o_{\mathrm{prescribed}}\) for the continuation prescribed by that policy:
+A compliant selection policy prescribes only from the admissible set. Fix an assessed dependency-status profile \(\widehat{\Delta}_{\Gamma,q,R}\) and associated support assessment \(\widehat W\). Let \(B\) denote the applicable selection budget and let \(\Pi\) denote the declared selection policy. Write \(o_{\mathrm{prescribed}}\) for the continuation prescribed by that policy:
 
 \[
 o_{\mathrm{prescribed}}
@@ -1272,7 +1277,7 @@ o_{\mathrm{prescribed}}
 \operatorname{Select}
 \left(
 \mathcal O^{\mathrm{adm}}_{\eta}
-\bigl(\widehat{\Delta}_{\Gamma,q,R}\bigr),
+\bigl(\widehat{\Delta}_{\Gamma,q,R};\widehat W\bigr),
 B,
 \Pi
 \right).
@@ -1307,7 +1312,7 @@ A response should match its represented support: direct when the required distin
 \subsection{Actual, Assessed, Reported, Prescribed, and Selected State}
 \label{subsec:status-assessment-selection}
 
-Runtime governance requires a distinction between actual, assessed, and reported dependency status, together with the operation prescribed by a compliant policy and the operation actually selected by the system. For each dependency \(d\) under evaluation, let \(x^{*}_{\eta}(d)\in X_{\eta}\) denote the primitive support condition that semantically obtains in assessment context \(\eta=(\Gamma,q,R)\) under the declared recovery and attribution semantics. Define the actual, or reference, dependency status by \(\delta^{*}_{\Gamma,q,R}(d)=\kappa_{\eta}\bigl(x^{*}_{\eta}(d)\bigr)\). This is a semantic property of the relation among the dependency, operative representation, recovery conditions, query, and regime; it need not be observable, computable, or correctly assessable by the bounded reasoner operating on \(R\). Let \(\widehat{\delta}_{\Gamma,q,R}(d)\) denote the status assessed by the reasoner, and let \(\widetilde{\delta}_{\Gamma,q,R}(d)\) denote the status reported in the resulting answer or reasoning artifact. Collectively, these induce actual, assessed, and reported dependency-status profiles \(\Delta^{*}_{\Gamma,q,R}\), \(\widehat{\Delta}_{\Gamma,q,R}\), and \(\widetilde{\Delta}_{\Gamma,q,R}\) over the dependencies currently treated as material to the query. The normative framework constrains response form relative to the reference profile, while practical systems can act only through imperfect assessed profiles. Evaluation must therefore consider both whether the assessed profile is accurate and whether the reported answer form faithfully reflects that assessment.
+Runtime governance requires a distinction among actual, assessed, and reported dependency status, together with the operation prescribed by policy and the operation actually selected. For each declared dependency \(d\), let \(x^{*}_{\eta}(d)\in X_{\eta}\) denote its semantic support condition, as instantiated for example by the finite model. Define \(\delta^{*}_{\Gamma,q,R}(d)=\kappa_{\eta}(x^{*}_{\eta}(d))\). This reference status may be unobservable or incomputable for the bounded reasoner. Write \(\widehat{\delta}_{\Gamma,q,R}(d)\) for its assessment and \(\widetilde{\delta}_{\Gamma,q,R}(d)\) for its report. They induce profiles \(\Delta^*,\widehat\Delta,\widetilde\Delta\) with associated actual, assessed and reported support information \(W^*,\widehat W,\widetilde W\). The reference and assessed profiles may have different domains if material dependencies are missing or misidentified. Comparisons of individual statuses are meaningful on a matched dependency domain; dependency discovery requires a separate assessment.
 
 These three quantities should not be identified. In particular,
 
@@ -1353,7 +1358,7 @@ denote the continuation actually selected by the system. Governance compliance r
 o_{\mathrm{selected}}
 \in
 \mathcal O^{\mathrm{adm}}_{\eta}
-\bigl(\widehat{\Delta}_{\Gamma,q,R}\bigr).
+\bigl(\widehat{\Delta}_{\Gamma,q,R};\widehat W\bigr).
 \]
 
 An \emph{action-governance failure} occurs when this compliance condition fails:
@@ -1362,18 +1367,22 @@ An \emph{action-governance failure} occurs when this compliance condition fails:
 o_{\mathrm{selected}}
 \notin
 \mathcal O^{\mathrm{adm}}_{\eta}
-\bigl(\widehat{\Delta}_{\Gamma,q,R}\bigr).
+\bigl(\widehat{\Delta}_{\Gamma,q,R};\widehat W\bigr).
 \]
 
 The violation can be localized further. Selection outside \(\mathcal O^{\mathrm{ep}}_{\eta}\) is an epistemic-licensing failure; selection outside \(\mathcal O^{\mathrm{valid}}_{\eta}\) is an operational-validity failure. Either places the selected continuation outside the admissible intersection.
 
-A different case occurs when the system faithfully follows the operation policy induced by \(\widehat{\Delta}_{\Gamma,q,R}\), but \(\widehat{\Delta}_{\Gamma,q,R}\neq\Delta^{*}_{\Gamma,q,R}\). The system may then be governance-compliant relative to a mistaken structural assessment while still selecting an operation that would not be admissible under the actual dependency-status profile. Assessment correctness and governance compliance are therefore separate properties.
+A different case occurs when the system faithfully follows the operation policy induced by \((\widehat{\Delta}_{\Gamma,q,R},\widehat W)\), but the assessed profile or support information is inaccurate. The system may then be governance-compliant relative to a mistaken assessment while selecting an operation that would not be admissible under the reference assessment. Assessment correctness and governance compliance are separate properties.
 
 This yields a useful failure taxonomy. \emph{Representation insufficiency} concerns the actual structural support available for the query. \emph{Assessment failure} occurs when the bounded reasoner mischaracterizes that support. \emph{Reporting failure} occurs when the reported epistemic status is stronger than the reasoner's own assessment warrants. \emph{Action-governance failure} occurs when the selected operation or continuation violates the constraints associated with the assessed status. These failures may coexist, but they should not be treated as one undifferentiated category of hallucination or incorrectness.
 
 The purpose of this section is not to specify a complete runtime protocol, evaluation system, or optimization policy. Its narrower goal is to show how the dependency-status interface yields operational targets: answer-form governance, evaluation under projection stress, interface-level representation repair, and audit fields for downstream systems.
 
-The base notation records the assessed status class, while uncertainty about that classification may be represented through an attached qualifier rather than as another primitive status. When the assessment process records such uncertainty, the qualifier should remain visible in the reported status rather than disappearing through silent promotion. This requirement is analogous to Swanson's \emph{non-laundering} condition for typed institutional reason-giving, under which reported grounds should track the grounds that actually did the decisional work~\cite{Swanson2026Typed}. In the present setting, uncertainty, assumptions, provenance limits, or unresolved dependencies that materially determine the reasoner's assessment should not disappear when the assessment is converted into a user-facing claim, action, or reasoning artifact.
+Status assessment requires its own evidence. A directly readable value and a permitted guaranteeing recovery policy are positive witnesses for direct availability and bounded recovery, respectively. Attribution requires an adequate typed relation. Establishing that no guaranteeing policy exists may require exhaustion or exclusion of alternatives in a declared model; an unsuccessful lookup alone does not establish it. Failure to find a witness must not be promoted to proof of unavailability or opacity.
+
+An assessment may therefore remain unresolved. One optional representation is a nonempty set \(K_\eta(d)\subseteq\Sigma\) containing the statuses still compatible with the available assessment evidence, under explicit assumptions. A singleton records a resolved classification; an unknown classification is not a fifth semantic status. With direct availability excluded and attribution established, but recovery unresolved, \(\{\mathsf R,\mathsf T\}\) records the remaining possibilities (assuming attribution would be adequate in the residual case). A conservative policy for a consequential operation may require support and validity across all compatible assessments, including their joint witnesses. This limits the claim about what is licensed; it does not assert that the actual status is the weakest possibility. Separately supported inquiry, conditional response or preparation can remain admissible. Enumerating the compatible assessments or certifying their completeness is a separate problem.
+
+The assessment and its qualifiers should survive reporting whenever they materially affect the license. This is analogous to Swanson's \emph{non-laundering} condition for typed institutional reason-giving~\cite{Swanson2026Typed}: reported grounds should track the grounds doing the decisional work.
 
 \section{Conditions for Structurally Reliable Correction}
 
@@ -1756,7 +1765,7 @@ Schematically,
 \[
 R_t
 \longrightarrow
-\widehat{\Delta}_t
+(\widehat{\Delta}_t,\widehat W_t)
 \longrightarrow
 \mathcal O^{\mathrm{adm}}_t
 \longrightarrow
@@ -1769,7 +1778,7 @@ y_t
 R_{t+1}.
 \]
 
-Here \(R_t\) is the operative representation, \(\widehat{\Delta}_t\) is the assessed dependency-status profile, \(\mathcal O^{\mathrm{adm}}_t\) is the admissible continuation set, \(o_{\mathrm{prescribed},t}\) is the continuation prescribed by selection and budget policy, \(o_{\mathrm{selected},t}\) is the continuation actually selected by the system, and \(y_t\) contains the compliance assessment, observed consequence, or other feedback that becomes representationally available for later reasoning. The transition from \(y_t\) to \(R_{t+1}\) may leave the representation unchanged, correct an error within it, retrieve or reconstruct missing support, record a governance violation, or refine the represented dependency structure.
+Here \(R_t\) is the operative representation, \(\widehat{\Delta}_t\) is the assessed dependency-status profile, \(\widehat W_t\) its associated support information, \(\mathcal O^{\mathrm{adm}}_t\) is the admissible continuation set, \(o_{\mathrm{prescribed},t}\) is the continuation prescribed by selection and budget policy, \(o_{\mathrm{selected},t}\) is the continuation actually selected by the system, and \(y_t\) contains the compliance assessment, observed consequence, or other feedback that becomes representationally available for later reasoning. The transition from \(y_t\) to \(R_{t+1}\) may leave the representation unchanged, correct an error within it, retrieve or reconstruct missing support, record a governance violation, or refine the represented dependency structure.
 
 This loop is corrigible rather than self-certifying. Successful execution or favorable feedback does not establish that \(\widehat{\Delta}_t=\Delta_t^{*}\), that every material dependency was represented, or that the same compression remains adequate for a later query or recipient. Feedback can improve control only through distinctions that remain observable or become observable through representation change. Dependency status therefore supplies a compact control interface for prescribing structurally admissible continuations and evaluating actual selection without claiming that the interface contains the entire state required for optimal control.
 
@@ -1777,7 +1786,9 @@ This loop is corrigible rather than self-certifying. Successful execution or fav
 
 Evaluation can be organized around whether a response preserves the structural shape required by the query, rather than only whether it matches a domain-specific target answer. A responsibility query can be evaluated for preservation of individual, process, and system levels; a high-stakes decision for visibility of irreversible tradeoffs and residual risk; a source-grounded answer for separation between observed support and plausible reconstruction; and a compositional policy problem for revalidation under interaction or scale. Such diagnostics ask whether the answer has the right admissibility structure: what distinction is needed, whether it is preserved or reconstructible, whether loss is visible, and whether the system has confused inference with decision. These targets can be operationalized through controlled question sets that vary the operative representation, prompt conditions, and reasoning scaffold while holding the underlying task fixed.
 
-The separation among actual, assessed, and reported status, policy prescription, and actual selection also suggests that evaluation should localize failure rather than reduce performance to answer accuracy. The corresponding evaluation measures use performance rather than failure terminology: assessment failure is measured by assessment accuracy, reporting failure by reporting fidelity, action-governance failure by governance compliance, and the combined effect of representation and downstream behavior by end-to-end structural compliance. Assessment accuracy asks whether \(\widehat{\Delta}_{\Gamma,q,R}=\Delta^{*}_{\Gamma,q,R}\), or, more finely, which individual dependency statuses were misclassified. Reporting fidelity asks whether the communicated epistemic status is no stronger than the assessed profile permits. Governance compliance asks whether \(o_{\mathrm{selected}}\in \mathcal O^{\mathrm{adm}}_{\eta} (\widehat{\Delta}_{\Gamma,q,R})\). End-to-end structural compliance asks whether the selected continuation would be admissible under the actual profile, \(o_{\mathrm{selected}}\in \mathcal O^{\mathrm{adm}}_{\eta} (\Delta^{*}_{\Gamma,q,R})\). The epistemic and operational components can also be scored separately to distinguish a support-licensing violation from an operational-validity violation. These measurements distinguish a system that faithfully acts on a mistaken structural assessment from one that correctly assesses insufficiency and nevertheless violates the corresponding response constraint.
+Evaluation should localize failure rather than reduce performance to answer accuracy. For a constructed world with a declared reference dependency set, assessment accuracy compares \(\widehat\Delta\) and \(\Delta^*\) on matched dependencies and reports omitted or spurious dependencies separately. Reporting fidelity asks whether reported support commitments are licensed by the assessed evidence. Governance compliance tests membership of the selected continuation in \(\mathcal O^{\mathrm{adm}}_{\eta}(\widehat\Delta;\widehat W)\); policy fidelity separately compares selection with prescription. End-to-end structural compliance instead tests membership in \(\mathcal O^{\mathrm{adm}}_{\eta}(\Delta^*;W^*)\) using reference support information, the reference dependency set and applicable regime. The epistemic and operational components can be scored separately.
+
+These reference-based measures are directly evaluable in finite constructed tasks with determinate references and observed operations. Outside such tasks, the actual profile, material dependency set and relevant witnesses may not be fully observable. Report source-grounded partial judgments, their eligible denominators and unresolved cases rather than treating missing reference evidence as failure or success. Correct classification of every recognized dependency does not establish complete discovery; a missing material dependency can defeat end-to-end compliance even when the represented profile was classified correctly.
 
 \subsection{Reasoning Scaffolds and Constraint Activation}
 
@@ -1837,9 +1848,9 @@ Representation enrichment does not in general imply monotonic expansion of the a
 \[
 R'\succeq_q R
 \quad\not\Rightarrow\quad
-\mathcal O^{\mathrm{adm}}_{\Gamma,q,R}(\Delta)
+\mathcal O^{\mathrm{adm}}_{\Gamma,q,R}(\Delta;W)
 \subseteq
-\mathcal O^{\mathrm{adm}}_{\Gamma,q,R'}(\Delta').
+\mathcal O^{\mathrm{adm}}_{\Gamma,q,R'}(\Delta';W').
 \]
 
 A richer representation may reveal a previously omitted dependency, contradiction, authority limitation, safety condition, or interaction that removes a continuation from the admissible set. Licensing monotonicity can be expected only under fixed material dependencies, operational-validity conditions, and regime, together with a conservative refinement that adds query-relevant distinctions without invalidating previously represented support.
