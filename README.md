@@ -20,7 +20,7 @@ The paper organizes the answer through a small control structure:
 
 ```text
 projection
-    → dependency status
+    → dependency status and operation-relevant support
     → epistemically licensed operations
 
 epistemic licensing + operational validity
@@ -36,7 +36,7 @@ prescribed and admissible operations versus actual selection
     → compliance assessment
 ```
 
-Dependency status functions as a **thin waist**. Above it may sit prompts, retrieved documents, telemetry, memories, metrics, causal models, policy artifacts, tool outputs, or other domain-specific representations. Below it may sit direct inference, reconstruction, retrieval, qualification, routing, reframing, explicit decision, deferral, or refusal of the requested form.
+The **thin waist** pairs dependency status with the additional support needed to assess the proposed operation, such as a joint recovery plan, shared resource constraints, or provenance. Above it may sit prompts, retrieved documents, telemetry, memories, metrics, causal models, policy artifacts, tool outputs, or other domain-specific representations. Below it may sit direct inference, reconstruction, retrieval, qualification, routing, reframing, explicit decision, deferral, or refusal of the requested form.
 
 The representations and workflows do not need to share one ontology. They meet at the narrower question of what happened to the dependency required by the proposed continuation.
 
@@ -98,7 +98,7 @@ The statuses mean:
 
 Traceability is not merely a smaller amount of reconstruction. A citation, source hash, tool trace, document identifier, or provenance pointer may identify where support should come from without supplying enough content or recovery structure to establish the claim.
 
-A claim may depend on several distinctions with different statuses. Dependency status is therefore a profile over material dependencies, not necessarily one scalar label for the entire claim. A description such as **mixed** indicates a nonuniform profile; it is not automatically a fifth primitive status.
+A claim may depend on several distinctions with different statuses. Dependency status is therefore a profile over material dependencies, not necessarily one scalar label for the entire claim. Even that profile may be insufficient. Two individually recoverable values may require two lookups under a shared budget of one, while a single common lookup could recover both. The profiles are identical but joint feasibility differs. Retain the common recovery plan, resource conditions and other material qualifiers. A description such as **mixed** indicates a nonuniform profile; it is not a fifth primitive status.
 
 ## From status to licensed operation
 
@@ -109,13 +109,13 @@ The statuses constrain kinds of continuation, not merely degrees of confidence. 
 | Preserved | L | C | C | C | C |
 | Reconstructible | U† | L | C | L | C |
 | Traceable | U | U | L | L | L |
-| Opaque | U | U | C‡ | L | L |
+| Opaque | U | U | U | L | L |
 
 `L` means licensed, `C` conditionally available, and `U` unlicensed from the current support state.
 
 † Direct inference becomes licensed only after the bounded recovery path has restored the required distinction.
 
-‡ Retrieval is conditionally available only when the representation preserves or can establish a route to an external source capable of expanding the information basis.
+An opaque dependency does not license targeted retrieval or source-following. Independently justified inquiry or escalation may establish a new information basis; reassess before claiming support for a particular source.
 
 The matrix is query- and regime-relative. It illustrates the operation partition rather than prescribing one universal policy for every domain.
 
@@ -137,7 +137,7 @@ Local compression need not be portable. A controller without retrieval or routin
 
 > **Safe compression for current control does not imply safe compression for destination control.**
 
-For a declared family of contexts, the portable quotient retains every distinction that changes licensing behavior in at least one intended context. When the family is **status-separating**—when every pair of statuses has some licensing witness—the behavioral quotient of the primitive dependency-state space has exactly the four status classes, up to isomorphism. A coarser interface must either license an operation that should be blocked or block an operation that should be licensed. The interface is minimal in that conditional and operational sense, not as a universal metaphysical taxonomy.
+For a declared family of status-level contexts, the portable quotient retains every distinction that changes licensing behavior in at least one intended context. If every pair of statuses has a licensing witness, no proper quotient of the four statuses preserves the entire family. Separately, primitive behavioral completeness requires all four statuses to occur, licensing to be constant within each status class, and licensing to distinguish different classes. These elementary conditional results justify an interface for a specified repertoire, not a universal taxonomy.
 
 ## Unsupported promotion
 
@@ -173,7 +173,7 @@ controller execution
     → actually selected operation
 ```
 
-Dependency status determines which operations are epistemically licensed by the represented support. A proposed operation must separately satisfy the authority, safety, feasibility, reversibility, or other operational-validity conditions of the declared regime. The intersection of epistemic licensing and operational validity forms the admissible operation set. Selection and budget policy prescribe an operation from that set according to urgency, utility, expected diagnostic value, policy, and other decision commitments. The operation actually selected remains observed behavior and may comply with or violate that prescription.
+Dependency status and the additional support information required by the operation constrain epistemic licensing. A proposed operation must separately satisfy the authority, safety, feasibility, reversibility, or other operational-validity conditions of the declared regime. The intersection of epistemic licensing and operational validity forms the admissible operation set. Selection and budget policy prescribe an operation from that set according to urgency, utility, expected diagnostic value, policy, and other decision commitments. The operation actually selected remains observed behavior and may comply with or violate that prescription.
 
 The existence of an admissible terminal response means that stopping is permitted, not necessarily optimal. Further investigation may itself be admissible when its expected diagnostic value justifies its cost. Conversely, the existence of some admissible continuation does not mean that a terminal answer is licensed; retrieval, clarification, representation expansion, or routing may be the only admissible next operation.
 
@@ -181,7 +181,7 @@ Classification is also not compulsion. An implementation may report a licensing 
 
 ## Actual, assessed, reported, prescribed, and selected state
 
-Practical systems act through imperfect assessments of their own support. The framework therefore separates:
+Practical systems act through imperfect assessments of their own support. Failure to find a recovery witness is not proof that recovery is unavailable; unresolved classification can be recorded without calling the dependency opaque. The framework therefore separates:
 
 - **Actual dependency status:** the support a dependency really has relative to the query, operative representation, and regime.
 - **Assessed dependency status:** the status assigned by the bounded reasoner.
@@ -194,7 +194,7 @@ This exposes distinct failure locations:
 - **Representation insufficiency:** the actual information basis does not provide the required support.
 - **Assessment failure:** the reasoner misclassifies that support.
 - **Reporting inflation:** the answer claims stronger support than the reasoner's own assessment warrants.
-- **Action-governance failure:** the actually selected continuation violates the assessed admissibility constraints or the operation prescribed under them.
+- **Action-governance failure:** the actually selected continuation violates the assessed admissibility constraints. A departure from policy prescription is a separate question; another admissible operation may still be permissible.
 
 A system may honestly report its assessment and still be wrong about its actual evidential position. It may also correctly derive a prescribed operation from a mistaken assessment, or select an operation that violates a correct prescription. Factual correctness, assessment fidelity, reporting fidelity, prescription fidelity, and behavioral compliance are therefore related but non-equivalent evaluation targets.
 
@@ -219,7 +219,7 @@ Dependency status can serve as a compact control variable in a corrective loop:
 
 ```text
 operative representation
-    → assessed dependency profile
+    → assessed dependency profile and operation-relevant support
     → epistemically licensed operation set
     + operational-validity constraints
     → admissible operation set
@@ -279,7 +279,7 @@ The framework suggests several prospective evaluation patterns:
 - **Assessment, reporting, and governance fidelity:** localize whether failure occurred in support assessment, communication, or continuation selection.
 - **Structural-revision sensitivity:** test whether newly discovered material constraints continue to govern later claims until explicitly revised or removed.
 
-The formal non-identifiability result is conditional on the stated representational assumptions. Whether the four-status interface and its operational consequences usefully explain or predict behavior in actual systems remains an empirical question. Failure to observe the predicted behavioral distinctions would weaken the framework's practical significance without invalidating the elementary non-identifiability result.
+Reference-based assessment and end-to-end compliance measures require a determinate dependency and support reference, as in constructed finite tasks. Outside those settings the appropriate evidence may be partial. Classification of known dependencies does not certify that all material dependencies have been discovered. The formal non-identifiability result is conditional on the stated representational assumptions. Whether the four-status interface and its operational consequences usefully explain or predict behavior in actual systems remains an empirical question. Failure to observe the predicted behavioral distinctions would weaken the framework's practical significance without invalidating the elementary non-identifiability result.
 
 ## Scope
 
