@@ -20,7 +20,7 @@ The paper organizes the answer through a small control structure:
 
 ```text
 projection
-    → dependency status
+    → dependency status and operation-relevant support
     → epistemically licensed operations
 
 epistemic licensing + operational validity
@@ -36,7 +36,7 @@ prescribed and admissible operations versus actual selection
     → compliance assessment
 ```
 
-Dependency status functions as a **thin waist**. Above it may sit prompts, retrieved documents, telemetry, memories, metrics, causal models, policy artifacts, tool outputs, or other domain-specific representations. Below it may sit direct inference, reconstruction, retrieval, qualification, routing, reframing, explicit decision, deferral, or refusal of the requested form.
+The **thin waist** pairs dependency status with the additional support needed to assess the proposed operation, such as a joint recovery plan, shared resource constraints, or provenance. Above it may sit prompts, retrieved documents, telemetry, memories, metrics, causal models, policy artifacts, tool outputs, or other domain-specific representations. Below it may sit direct inference, reconstruction, retrieval, qualification, routing, reframing, explicit decision, deferral, or refusal of the requested form.
 
 The representations and workflows do not need to share one ontology. They meet at the narrower question of what happened to the dependency required by the proposed continuation.
 
@@ -219,7 +219,7 @@ Dependency status can serve as a compact control variable in a corrective loop:
 
 ```text
 operative representation
-    → assessed dependency profile
+    → assessed dependency profile and operation-relevant support
     → epistemically licensed operation set
     + operational-validity constraints
     → admissible operation set
