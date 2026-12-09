@@ -32,7 +32,7 @@ Representational Loss, Reconstructibility, and Admissibility}
 \begin{abstract}
 AI systems reason and act from compressed representations such as summaries, logs, retrieved passages, and policy artifacts. A representation can omit a distinction required by a claim while leaving the claim fluent and even accidentally correct. This paper asks what a reasoner is licensed to infer or do when that distinction is directly available (preserved), recoverable through a bounded procedure (reconstructible), merely attributable (traceable), or neither recoverable nor adequately attributable (opaque). It distinguishes query-relative representational loss from inference error and treats dependency status as an interface between available support and possible continuations.
 
-The four statuses arise from a gated recovery--attribution construction. Under stated sufficiency, separation, and surjectivity assumptions they form the behavioral classes of a declared licensing relation; portable minimality holds only across a suitably status-separating family of contexts. Support for an inference is distinct from permission to act, a policy's prescribed choice, and the operation a system actually selects. The resulting account supports qualified answers, targeted recovery, and useful work alongside appropriate withholding. It does not guarantee complete dependency discovery, correct status assessment, behavioral compliance, or self-certification.
+The paper proposes a four-status interface separating direct and bounded recovery from two residual attribution conditions. Elementary factorization results characterize when the interface preserves the licensing behavior of a declared operation family and when no coarser interface preserves a family of contexts. Concrete constructions establish its adequacy for a restricted family and show its limitations when provenance or joint recovery matters. Support for inference is distinct from permission to act, a policy's prescribed choice, and the operation actually selected. The framework supports qualified answers, targeted recovery, and useful work alongside appropriate withholding; its practical adequacy remains an assessment and design problem.
 \end{abstract}
 
 \section{Introduction: From Representational Support to Licensed Operation}
@@ -94,13 +94,13 @@ The paper makes five connected contributions:
 
 \begin{enumerate}[leftmargin=1.5em]
     \item It distinguishes correctable inference error from query-relative representational loss and states the resulting non-identifiability boundary formally.
-    \item It derives preserved, reconstructible, traceable, and opaque status from a gated recovery--attribution construction, expresses that construction through three nested capability thresholds, and proves under stated sufficiency, separation, and surjectivity assumptions when the statuses are exactly the primitive behavioral classes.
+    \item It constructs a four-status recovery--attribution interface, connects it to finite projection and recovery models, and gives conditional characterizations of behavioral adequacy and portable minimality, together with counterexamples to unconditional sufficiency.
     \item It characterizes dependency status as a thin licensing interface, distinguishes controller-local compression from portable status non-collapse, and separates epistemic licensing, operational validity, admissibility, policy prescription, and actual selection.
     \item It identifies unsupported promotion as a common structural failure and separates actual, assessed, and reported dependency status from the policy-prescribed operation and the operation actually selected.
     \item It develops observability, bounded correction, and non-collapse as requirements for keeping dependency-status governance effective in a corrigible but non-self-certifying control loop.
 \end{enumerate}
 
-The paper first introduces a minimal case in which projection makes a query non-identifiable. It then develops projection, error, loss, and dependency status; connects status to licensed epistemic operation; and derives the structural requirements for reliable correction. Diagnostic cases show how the same interface applies to scalarization, causal attribution, provenance, decision under non-identifiability, and agentic action. The final sections relate the framework to neighboring methods, instantiate it as a five-step operational diagnostic, and describe its cybernetic implications and limitations.
+The paper introduces a minimal case of non-identifiability, develops projection and dependency status, and then asks which operations remain licensed. Worked constructions identify the interface's scope and limits at both primitive and profile levels. The remaining sections develop the separate governance and correction requirements, diagnostic cases, comparisons with neighboring methods, and practical implications.
 
 \section{A Minimal Motivating Example}
 
@@ -516,7 +516,7 @@ This makes diagnosability, rather than error elimination, a central reliability 
 
 For a query $q$ and representation $R$, \emph{dependency status} refers to the kind of support that $R$ provides for the distinctions on which an answer to $q$ depends. It is not identical to provenance, confidence, observability, or identifiability, although it may involve each of them. Identifiability asks whether a function from $R$ to the answer exists. Dependency status asks what kind of support the current reasoning process has for using that answer: whether the needed distinction is directly preserved, recoverable through a bounded procedure, merely recorded as a dependency, or unavailable even as an auditable relation.
 
-The four statuses arise from a gated recovery--attribution test and are justified behaviorally by the epistemic operations they distinguish after projection. For a claim depending on a distinction $d$, the system must determine whether $d$ is directly available for inference, recoverable by a bounded procedure, only recorded as a dependency, or unavailable even for audit. These cases license different answer forms. Directly available distinctions can support direct answers. Boundedly recoverable distinctions can support reconstruction or procedural answers. Merely recorded dependencies can support trace marking, routing, or qualification, but not recovery of the distinction itself. Dependencies that are neither recoverable nor traceable cannot support inference or audit from the current representation.
+The proposed interface asks whether a required distinction is directly available, boundedly recoverable, attributable without recovery, or neither. These cases distinguish direct inference, bounded reconstruction, accountable handling of an unresolved dependency, and responses that do not rely on an identifiable source.
 
 Let \(D_q^{(t)}\) denote the dependencies recognized as material to query \(q\) at reasoning stage \(t\). This set is provisional: later inquiry may add, split, relate, narrow, or reject dependencies. For notational simplicity, the remainder of this paper writes \(D_q\) where the developmental index is not material to the immediate argument.
 
@@ -651,6 +651,17 @@ Attribution becomes status-resolving only when recovery is unavailable. Accordin
 
 The attribution criterion is supplied independently as part of the declared regime and without reference to \(\kappa_{\eta}\) or \(\lambda_{\eta}\). A condition is attributable when the operative representation preserves a typed identity or relation that localizes the missing dependency's source, object, or governing role sufficiently to distinguish that dependency from an unspecified absence and to preserve an accountable relation for possible follow-up. This structure may enable inspection, retrieval, routing, contestation, or audit when the corresponding capability is available. Attribution does not require the current controller to possess such a capability, and it does not imply that the query-relevant distinction or source content can be recovered.
 
+\paragraph{A finite projection and recovery model.}
+The primitive conditions above can be instantiated rather than stipulated as labels. Fix a finite declared state space \(S\), a projection \(P\), and an observed representation \(r\in R\). For a declared material dependency \(d\), let \(f_d:S\to A_d\) specify the value or relation a proposed operation requires. Write
+\[
+W_r=\{s\in S:P(s)=r\}.
+\]
+Assume \(W_r\ne\varnothing\). The regime specifies directly readable fields with their interpretations, available observations, permitted operations and costs, a resource bound, and an attribution test. The value of \(f_d\) is identifiable at \(r\) exactly when it is constant on \(W_r\). Direct availability additionally requires a directly readable field or relation that supplies that value. Identifiability alone need not supply such a field or an available executable decoder.
+
+A recovery policy selects permitted operations from the observations already obtained and terminates within the bound on every compatible branch. A transcript \(h\) restricts \(W_r\) to the states compatible with \(h\), denoted \(W_{r,h}\). A policy witnesses bounded recovery of \(f_d\) if at every reachable terminal transcript it returns a value equal to \(f_d(s)\) for every \(s\in W_{r,h}\), and its operations remain permitted. The constancy criterion underlying Proposition~\ref{prop:projection-nonidentifiability} thus applies to the terminal information basis, with the additional requirement of an available bounded policy. A favorable transcript alone does not establish a guarantee.
+
+For each declared \(d\), the primitive condition \(x_d\) records direct access, recovery and attribution facts, and may retain further information such as provenance. Direct access takes precedence; otherwise a witnessing policy yields \(\rho_\eta(x_d)=\mathsf{bounded}\). If neither is available, the residual attribution test supplies \(\alpha_\eta(x_d)\). The realized conditions provide an example of \(X_\eta\), without assuming all four classes occur. This construction classifies declared dependencies; it does not infer the complete material dependency set from \(P\) or \(q\).
+
 \begin{definition}[Gated dependency-status map]
 \label{def:gated-status-map}
 Let
@@ -719,7 +730,7 @@ Definition~\ref{def:gated-status-map} yields the conditional recovery--attributi
 \right).
 \]
 
-This is a gated construction rather than an unrestricted product. Attribution distinguishes the residual conditions specifically after recovery has failed. Traceable status is therefore not an intermediate quantity of reconstruction. It records a different residual capability: the distinction cannot presently be recovered, but the missing dependency can still be localized, inspected, retrieved, routed, contested, or governed in ways unavailable under opaque status.
+The four cases follow from this choice of gating, not from an unrestricted product of independent capabilities. Attribution distinguishes the residual cases in which exact recovery is unavailable. It can support accountable follow-up without supplying the missing value. Other operation families may need attribution even when recovery succeeds.
 
 \begin{definition}[Nested capability thresholds]
 \label{def:nested-capability-thresholds}
@@ -760,7 +771,7 @@ Its possible values are
 and \(\kappa_{\eta}\) is obtained by naming these signatures \(\mathsf P,\mathsf R,\mathsf T,\mathsf O\), respectively.
 \end{definition}
 
-The nested construction does not introduce primitives independent of \(\rho_{\eta}\) and \(\alpha_{\eta}\). It reorganizes the same gated recovery--attribution conditions as three separately testable capability thresholds. The inclusions are automatic; surjectivity of \(\kappa_{\eta}\) is what ensures that all four regions are nonempty and hence that all four signatures are realized.
+The three thresholds reorganize the gated classification. Their inclusions hold by construction, and surjectivity ensures that all four regions are realized. Whether these regions suffice for licensing is a separate question about the operation family.
 
 \begin{remark}[Base statuses and refinements]
 \label{rem:base-status-refinements}
@@ -876,7 +887,7 @@ If \(E_{1,\eta}\), \(E_{2,\eta}\), and \(E_{3,\eta}\) admit a threshold-witnessi
 If \(\kappa_{\eta}(x)\neq\kappa_{\eta}(y)\), then the corresponding nested capability signatures satisfy \(\chi_{\eta}(x)\neq\chi_{\eta}(y)\). Hence their membership differs for at least one threshold \(E_{k,\eta}\). The witness \(o_k\) for that threshold satisfies \(\lambda_{\eta}(x,o_k)\neq\lambda_{\eta}(y,o_k)\), so the two primitive support conditions are behaviorally distinguishable.
 \end{proof}
 
-\begin{theorem}[Primitive behavioral completeness]
+\begin{proposition}[Primitive behavioral completeness]
 \label{thm:primitive-behavioral-completeness}
 Suppose that:
 
@@ -898,7 +909,7 @@ X_{\eta}/{\approx_{\eta}}
 \cong
 \Sigma.
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 If \(\kappa_{\eta}(x)=\kappa_{\eta}(y)\), status sufficiency gives \(x\approx_{\eta}y\). If \(\kappa_{\eta}(x)\neq\kappa_{\eta}(y)\), fiber separation supplies an operation whose licensing outcomes differ, so \(x\not\approx_{\eta}y\). Behavioral equivalence therefore has exactly the fibers of \(\kappa_{\eta}\) as its equivalence classes. Because \(\kappa_{\eta}\) is surjective, the induced map from \(X_{\eta}/{\approx_{\eta}}\) to \(\Sigma\) is a bijection.
@@ -913,12 +924,18 @@ X_{\eta}/{\approx_{\eta}}\cong\Sigma.
 \end{corollary}
 
 \begin{proof}
-Proposition~\ref{prop:threshold-witness-separation} supplies fiber separation, after which Theorem~\ref{thm:primitive-behavioral-completeness} applies.
+Proposition~\ref{prop:threshold-witness-separation} supplies fiber separation, after which Proposition~\ref{thm:primitive-behavioral-completeness} applies.
 \end{proof}
 
-Theorem~\ref{thm:primitive-behavioral-completeness} gives the general primitive-to-status result, while Corollary~\ref{cor:witnessed-primitive-behavioral-completeness} supplies a concrete sufficient route through three threshold-witnessing operations. The nested construction makes the separation hypothesis inspectable: different status regions cross different recovery or attribution thresholds, and a declared operation family preserves all four behavioral classes when it contains operations that witness those crossings. This is a reorganization and partial strengthening of the theorem's hypotheses, not a derivation from primitives independent of the gated recovery--attribution construction. The result remains conditional on the recovery and attribution semantics, operation family, and assessment context; it is not a claim that reality contains exactly four epistemic states.
+The completeness proposition is a partition characterization: sufficiency and separation are the two required implications. Its modeling value is that those hypotheses can be checked for a specified operation family, rather than assumed for every use of a status.
 
-The number of statuses a particular controller must retain can still be smaller. Using the induced licensing relation from Proposition~\ref{prop:licensing-factorization}, define local status-level equivalence by
+\paragraph{An operation family for which four classes suffice.}
+In the finite model, consider three binary licensing tests, specified by their informational requirements. The first asks whether a value can be read directly. The second asks whether a continuation can supply the exact value either directly or after a permitted guaranteeing recovery policy. The third asks whether a continuation can supply that value (possibly after recovery) or, failing that, localize the unresolved dependency in an accountable notice. Their licensing signature is exactly \((\mathbf 1_{E_1},\mathbf 1_{E_2},\mathbf 1_{E_3})\). If all four regions are realized, the signatures are distinct and constant within each region. This verifies both hypotheses for a restricted repertoire; an exact answer after recovery still requires that recovery actually succeed.
+
+\paragraph{A counterexample outside that repertoire.}
+Consider two missing numerical values in the same declared regime, each recoverable by an exact bounded computation. One computation also supplies a verifiable attestation binding the value to its designated issuer; the other cannot establish that attribution, even though the numerical value is determinate. For the operation template \emph{recover the value and certify its designated issuer}, the two conditions have different licenses, but both have base status \(\mathsf R\) for the numerical distinction. The enlarged operation family is not status-sufficient on these conditions. One can preserve an additional provenance qualifier or model the attestation as a separate material dependency with its own query. In the latter case the operation requires both distinctions and their joint support. The counterexample concerns the unrefined interface under an enlarged repertoire, not the conditional proposition.
+
+For another, less discriminating operation family, the number of statuses a controller must retain can be smaller. Assuming status-sufficiency for that family, use the induced licensing relation from Proposition~\ref{prop:licensing-factorization} to define local status-level equivalence by
 
 \[
 s\equiv_{\eta}t
@@ -964,7 +981,7 @@ Call \(\mathfrak C\) \emph{status-separating} when every pair of distinct status
 \Lambda_{\eta}(s,o)\neq\Lambda_{\eta}(t,o).
 \]
 
-\begin{theorem}[Portable status non-collapse]
+\begin{proposition}[Portable status non-collapse]
 \label{thm:portable-status-noncollapse}
 If \(\mathfrak C\) is status-separating, then
 
@@ -975,7 +992,7 @@ If \(\mathfrak C\) is status-separating, then
 \]
 
 Moreover, no proper quotient of \(\Sigma\) preserves every declared licensing relation in \(\mathfrak C\).
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Status separation implies that no two distinct members of \(\Sigma\) are equivalent under \(\equiv_{\mathfrak C}\). Consequently, \(\equiv_{\mathfrak C}\) is equality on \(\Sigma\), and its quotient is isomorphic to \(\Sigma\).
@@ -1008,15 +1025,15 @@ and
 The results distinguish three claims.
 
 \begin{enumerate}[leftmargin=1.5em]
-    \item \emph{Primitive behavioral completeness} asks whether primitive support conditions factor through exactly the four base status classes for the declared operation family. Theorem~\ref{thm:primitive-behavioral-completeness} answers this under surjectivity, status-sufficiency, and fiber-separation assumptions, while Corollary~\ref{cor:witnessed-primitive-behavioral-completeness} shows that three capability-threshold witnesses are sufficient to establish the required separation.
-    \item \emph{Portable status non-collapse} asks whether those statuses may be identified across a family of status-level licensing contexts. Theorem~\ref{thm:portable-status-noncollapse} shows that no proper quotient preserves a status-separating family.
+    \item \emph{Primitive behavioral completeness} asks whether primitive support conditions factor through exactly the four base status classes for the declared operation family. Proposition~\ref{thm:primitive-behavioral-completeness} gives the conditional characterization; Corollary~\ref{cor:witnessed-primitive-behavioral-completeness} identifies sufficient separation witnesses.
+    \item \emph{Portable status non-collapse} asks whether those statuses may be identified across a family of status-level licensing contexts. Proposition~\ref{thm:portable-status-noncollapse} characterizes the status-separating case.
     \item \emph{Implementation minimality} asks whether a particular controller must literally maintain four internal states. It need not do so when its local operation repertoire treats some statuses identically.
 \end{enumerate}
 \end{remark}
 
 The status assigned in one assessment context does not certify the status that obtains in another. A destination with different evidence, recovery tools, authority, resource bounds, or query may need to reassess \(\rho_{\eta}\), \(\alpha_{\eta}\), and \(\kappa_{\eta}\). Portable status preservation prevents premature interface-level collapse; it does not replace destination-relative assessment. Preserving the source assessment therefore preserves a claim about the source context, not an entitlement of the destination to exercise the same epistemic operations: destination-relative status depends on what support is actually observable or boundedly recoverable in the destination representation and regime.
 
-The portable quotient also matters when assessments cross interfaces or several represented reasoning objects are combined. A distinction that is behaviorally irrelevant to one controller may remain necessary to another controller or future context. The present results therefore justify dependency status as a control interface while preserving the distinction between primitive support assessment, portable interface non-collapse, and controller-local implementation.
+The portable quotient prevents interface-level compression that would erase a distinction used by an intended recipient. It does not certify that the source's assessment is valid for that recipient.
 
 Combination may also change the destination evidence state itself. Two representations that independently leave a dependency unreconstructible may jointly expose enough relational structure to reconstruct it, even though neither source assessment is strengthened or rewritten. Thus conservative preservation of source-relative status does not imply invariance of destination-relative inferential capacity; composition may require reassessment because it can reveal distinctions unavailable in either input alone.
 
@@ -1906,7 +1923,7 @@ Projection-induced non-identifiability is familiar. The contribution of this pap
 }
 \]
 
-Preserved, reconstructible, traceable, and opaque status arise from a gated recovery--attribution construction that can equivalently be expressed through three nested capability thresholds. Under the declared surjectivity, status-sufficiency, and fiber-separation assumptions, they form the primitive behavioral quotient induced by the declared base licensing relation; threshold-witnessing operations provide a concrete sufficient condition for the required separation. Across a status-separating context family, no proper quotient preserves the same portable licensing behavior. This is a claim about a minimal operational interface relative to declared primitives, operations, and contexts, not a universal ontology or a requirement that every local controller maintain four literal internal states.
+The gated recovery--attribution construction proposes four base statuses. The factorization and separation propositions explain when that interface preserves a declared operation family's licensing behavior and when a portable family prevents further collapse. The finite constructions also show the limits: additional provenance requirements can split a primitive status class, and identical marginal status vectors can conceal different joint recovery capabilities. The contribution is an operational interface with explicit adequacy conditions, not a universal four-class derivation.
 
 The central failure is unsupported promotion: traceability becomes reconstruction, policy becomes evidence, executability becomes applicability, or locally adequate support becomes portable authority without a represented witness for the stronger role. Preventing such promotion requires epistemic licensing, operational validity, admissibility, policy prescription, and actual selection to remain distinct, together with the actual, assessed, and reported dependency status on which those stages operate.
 
