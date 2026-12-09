@@ -132,7 +132,7 @@ The appropriate continuation need not be blanket abstention. The assistant may r
 
 \paragraph{Following the incident across decisions.} Suppose the summary identifies an archive containing event order, but its contents are not yet available. The pointer makes the missing evidence traceable; it does not establish what the archive says. If an authorized, bounded query becomes available and retrieves the relevant records, the event ordering can become available for reassessment. Those records may support a claim about timing without uniquely establishing the cause. They also do not, by themselves, authorize a production rollback. While that action remains pending, the assistant can summarize the observed evidence, identify competing explanations, and prepare a conditional investigation plan when those operations are permitted. Whether a later mitigation is allowed depends on the applicable policy and the facts then available. This hypothetical trace illustrates intended distinctions, not observed model performance; Section~\ref{subsec:incident-status-lifecycle} returns to the investigation.
 
-This example contains the paper's complete operational problem in minimal form. Projection determines what distinctions survive; dependency status constrains which epistemic operations are licensed; operational validity determines which licensed continuations are admissible; and separate budget or selection policies choose among the admissible continuations.
+The same distinctions arise in a proposed database deletion: identity may be preserved, the approval record merely traceable, current state recoverable, and rollback feasibility opaque. Neither the identity nor an executable delete command licenses deletion. Checking the database or preparing an approval request may still be useful. The applications section develops that mixed profile. The incident and deletion examples motivate the formal questions: what support survived, which continuations does it license, which are permitted, and how should an admissible continuation be selected?
 
 \section{Reasoning Under Projection}
 
@@ -221,7 +221,7 @@ A simple example illustrates the query-relative nature of projection. A black-an
 
 Projection may likewise preserve procedures rather than only observable features. A compressed representation may retain a rule such as “when condition x appears, apply operation f” while omitting distinctions that originally limited when f was appropriate. The procedure therefore remains executable even though the query “is f licensed in this case?” may no longer be identifiable from the compressed representation. This is an important form of representational loss because operational continuity can conceal contextual loss: the persistence of a usable transformation may create the appearance that the conditions supporting that transformation were preserved as well.
 
-Equivalently, projection determines which distinctions remain observable through the representation. This observable distinction structure can also be expressed using the language of representation-induced \(\sigma\)-algebras: a query is directly supported only when the distinction it requires is measurable under the projected representation, or becomes available through bounded reconstruction.
+Projection determines which distinctions remain identifiable in the representation. The existence of a decoder does not establish that a bounded reasoner has a permitted procedure for applying it; Section~\ref{sec:dependency-thin-waist} develops that operational distinction.
 
 In this paper, projection refers specifically to transformations that induce non-trivial equivalence classes over the underlying state space: distinct states in $S$ are mapped to the same representation in $R$.
 
@@ -235,7 +235,7 @@ Because projection is many-to-one, it induces equivalence classes over the origi
 
 This means that some distinctions present in the original system may no longer be available to the reasoning process through the current representation. For the query being asked, those distinctions are not merely hidden within the representation; they are unavailable unless additional assumptions, structure, or observations are introduced.
 
-This is the point at which ordinary partial observability and representational loss diverge. In a partial-observation setting, the system may maintain a belief state over hidden possibilities still represented by the model. Under projection-induced loss, the distinction required by the query may not be represented in the current state space at all. No update over the current representation can recover such a distinction unless the representation is expanded, a bounded reconstruction path is available, or an explicit assumption is introduced and marked.
+A partial-observation model may explicitly retain several hidden possibilities. An inadequate target model may omit a relevant distinction altogether. In either case the reasoner must not treat a distinction unresolved by its observations as determined; a target revision, additional evidence or an explicitly conditional answer may be needed.
 
 \subsection{Identifiability Under Projection}
 
@@ -257,9 +257,9 @@ The use of identifiability here generalizes the term beyond parameter recovery i
 
 If this condition holds, then the representation preserves enough information to answer $q$. If the condition fails, then two states that are indistinguishable in the representation require different answers to $q$. In that case, no reasoning process operating only on $R$ can determine $q$ without introducing additional assumptions, expanding the representation, or obtaining new information.
 
-This gives a compact way to state the error--loss distinction. In the measure-theoretic formulation developed later, this corresponds to whether the query is measurable with respect to the observable structure induced by the projection. An error occurs when $q$ is identifiable under the projection but the reasoning process returns the wrong value. Loss occurs when $q$ is not identifiable under the projection, so the representation itself no longer supports a determinate answer.
+An inference error occurs when the query is identifiable but the reasoning process returns the wrong value. Exact representational loss occurs when the query is not identifiable under the given projection. An available recovery procedure may expand the information basis and restore identifiability, but a decoder of the unchanged representation cannot do so.
 
-In more familiar statistical and information-theoretic terms, error is a recoverable inference or estimation failure within an information basis that is sufficient for the query. Loss is a failure of sufficiency: the projection has discarded task-relevant information needed to distinguish states with different values of $q$. Equivalently, the projected representation is not a query-relative sufficient statistic for $q$.
+In statistical terms, the distinction concerns sufficiency for the declared query, not sufficiency for every possible task. This exact notion is distinct from the quantitative decision loss discussed below.
 
 \begin{proposition}[Projection non-identifiability]
 \label{prop:projection-nonidentifiability}
@@ -364,7 +364,7 @@ and
 
 Structural evaluation is concerned with this orthogonal dimension: whether the operation producing the answer was licensed by the support available to the reasoner, not merely whether the realized proposition happened to be true.
 
-Confidence is a further distinct variable. It describes a reasoner's degree of belief or uncertainty about an answer; it does not establish whether the operative representation preserves the distinction required to determine that answer. An identifiable query may receive low confidence because the reasoner is unreliable or uncertain, while a non-identifiable query may receive high confidence because the reasoner fails to recognize the projection boundary. Recent work on LLM assessment provides a concrete example of this separation: \emph{Lost in Projection} reports that assessment-state representations can be decoded and manipulated without thereby changing task performance, so an internal assessment signal should not be treated as a certificate of competence~\cite{LostProjection2026}. Therefore,
+Confidence describes a reasoner's degree of belief, not whether its operative information basis determines the answer. A reasoner may lack confidence despite sufficient information, or be confident despite two compatible states requiring different answers. Neither a confidence report nor a decoded assessment signal is itself evidence that the missing distinction is available. Therefore,
 
 \[
 \boxed{
@@ -1052,7 +1052,7 @@ In information-theoretic language, the ladder distinguishes different kinds of i
 \node[status, below=of claim] (preserved) {\textbf{Preserved}\\$d$ is directly represented\\Direct answer licensed};
 \node[status, below=of preserved] (reconstructible) {\textbf{Reconstructible}\\$d$ has a bounded recovery path\\Reconstruction or procedural answer licensed};
 \node[status, below=of reconstructible] (traceable) {\textbf{Traceable}\\dependency is recorded but not recoverable\\Mark, qualify, route, or audit};
-\node[status, below=of traceable] (opaque) {\textbf{Opaque}\\dependency is unavailable or unauditable\\Request expansion, defer, route, or refuse form};
+\node[status, below=of traceable] (opaque) {\textbf{Opaque}\\neither recovery nor adequate attribution\\Request expansion, defer, or refuse form};
 
 \draw[arrow] (claim) -- node[right, font=\scriptsize] {after projection} (preserved);
 \draw[arrow] (preserved) -- node[right, font=\scriptsize] {if not preserved} (reconstructible);
@@ -1060,7 +1060,7 @@ In information-theoretic language, the ladder distinguishes different kinds of i
 \draw[arrow] (traceable) -- node[right, font=\scriptsize] {if not traceable} (opaque);
 
 \end{tikzpicture}
-\caption{Operational dependency-status pathway under projection. The diagram shows the response-governance cases used by the framework, not a claim that all epistemic support relations form a total order. As recoverability and auditability weaken, the strongest licensed answer form also weakens.}
+\caption{Operational dependency-status pathway under projection. The diagram identifies the base cases for a single declared distinction; the permitted response remains relative to the operation and regime.}
 \label{fig:dependency_status_ladder}
 \end{figure}
 
@@ -1099,7 +1099,7 @@ Opaque
 \footnotesize
 \(L=\) licensed, \(C=\) conditionally available, and \(U=\) unlicensed from the current support state.
 \(^{\dagger}\)Direct inference is not licensed while the dependency remains reconstructible. Successful bounded recovery changes the operative information state so that the recovered distinction is preserved, after which direct inference may become licensed.
-The matrix is regime- and query-relative; it illustrates the operation partition rather than prescribing a universal domain-independent policy. An operation that expands the information basis may move an opaque dependency into a traceable or recoverable state, but that transition does not make targeted retrieval or trace-following licensed under the original opaque state.
+The matrix is regime- and query-relative. An opaque dependency does not license targeted retrieval or trace-following from its original information basis. Independently licensed inquiry, generic escalation, or representation expansion may establish a new basis; a later classification is not evidence that the earlier state licensed the same operation.
 \end{minipage}
 \end{table}
 
@@ -1285,7 +1285,7 @@ Classification is likewise not compulsion. The framework may classify an operati
 
 Respecting these constraints does not make reasoning systems infallible. When the relevant dependencies and failures are observable, the constraints can make unsupported claims, ambiguity, and correction boundaries easier to identify, and can distinguish decisions under non-identifiability from inferred conclusions. They do not ensure that every missing dependency or violation is detected.
 
-For AI reasoning systems, especially safety-critical ones, this changes what counts as a reliable answer. A reliable system should not merely be fluent, decisive, or consistent with a preferred output format. It should calibrate the form of its answer to the dependency status of the claim: direct when support is preserved, procedural when support is reconstructible, conditional when assumptions are required, trace-marked when support is external, and blocked or rerouted when the dependency is opaque.
+A response should match its represented support: direct when the required distinction is preserved, procedural when bounded recovery is available, and conditional or explicitly qualified when support is incomplete. Traceable support permits attribution-dependent follow-up where the regime allows it. Opaque support does not license targeted source routing; generic inquiry, escalation or transfer may still be independently justified. Unsupported requested forms are withheld without blocking unrelated permitted work.
 
 \subsection{Actual, Assessed, Reported, Prescribed, and Selected State}
 \label{subsec:status-assessment-selection}
@@ -1394,7 +1394,7 @@ The important point is not that correction must be small in a purely computation
 
 It is useful to distinguish two cases. In correction within $R$, the query is identifiable under the current representation and the system revises an incorrect answer using distinctions already available in $R$. In correction by refinement, the system explicitly moves from $R$ to a richer or different representation $R'$ by obtaining new information, adding a stated assumption, retrieving a source, or exposing metadata that was not previously represented. The second case may be admissible, but it is not correction within the original representation. It is bounded only if the transition from $R$ to $R'$ is explicit and the new information basis is marked. Thus bounded correction does not mean that a representation can never change. It means that correction must not silently change the information basis of the representation while presenting the result as if it followed from the original $R$.
 
-A related consequence applies when reasoning under unresolved representational uncertainty must guide intervention rather than merely revise a claim. Bounded correction does not itself determine which action should be preferred, since action selection may depend on utilities, policies, authority, and other decision commitments not supplied by the represented evidence. It does, however, expose a structural difference among otherwise admissible actions. When the current representation leaves loss-relevant distinctions unresolved, an action that preserves observability, reversibility, and a bounded path for subsequent correction retains capabilities that an irreversible intervention may destroy. Thus uncertainty about the adequacy of the current representation can support a preference, under an explicitly declared decision rule, for interventions whose consequences remain detectable, attributable, and boundedly revisable. This is an interventional consequence of bounded correction rather than an extension of evidential support: it constrains how strongly a system commits under unresolved loss without determining the substantive value or policy according to which the action is selected~\cite{Fist2026}.
+Bounded correction also matters when uncertainty guides intervention. Among otherwise admissible actions, an intervention that preserves diagnostic evidence, observability or a bounded fallback retains corrective capabilities that an irreversible intervention may destroy. An explicitly declared decision rule may therefore favor it under unresolved uncertainty. This is a selection preference within the admissible set, not additional evidential support, a universal requirement of reversibility, or authority to intervene.
 
 This requirement separates valid correction from implicit reconstruction. If correcting a result requires unsupported new assumptions, wholesale replacement of the representation, or unbounded reconstruction of the problem state, then the issue is no longer ordinary error correction. It is either representational loss or a representation failure.
 
@@ -1473,7 +1473,7 @@ Accordingly, the use of two components in an example should be understood as ill
 
 \subsection{Structural Role of the Requirements}
 
-Together, these requirements preserve the distinction between what is known, what can be corrected, and what has been lost. A system that satisfies them does not eliminate failure; it can make represented failures more detectable and tie correction more clearly to the structure available in the representation. Undetected dependencies and incorrect assessments remain possible. When they are absent, outputs may appear coherent while the reasoning process has diverged from the information available to it.
+Together, these requirements aim to make detectable failures attributable and correctable without silently changing the information basis or transferring support between distinct roles.
 
 \section{Diagnostic Examples}
 
@@ -1528,24 +1528,24 @@ The same explanation & A material distinction was unavailable, or an assumption 
 
 These alternatives may overlap. A missing source cannot be presumed absent merely because the answer does not cite it; conversely, an unobserved source cannot be assumed to exist. If the available record does not resolve the alternatives, the diagnosis remains uncertain.
 
-\subsection{Summary of Behavioral Modes}
-
-The examples distinguish restructuring, conditional decision, representation expansion, trace marking, and refusal of the requested answer form as possible responses to non-identifiability. They also show that the framework should not be used as a blanket abstention policy: when a query is identifiable under the current representation, ordinary correction remains appropriate. The central requirement is not caution for its own sake, but matching the answer form to the dependency status of the claim.
-
 \subsection{Case 6: Dependency Status Through an Incident Investigation}
 \label{subsec:incident-status-lifecycle}
 
 Consider an assistant asked whether deployment $d$ caused an outage. This is a hypothetical worked trace, not a completed incident experiment. The required dependencies include deployment timing, error timing, concurrent infrastructure events, and evidence discriminating between candidate causes.
 
 \begin{enumerate}
-\item \textbf{Initial projection.} A summary reports that errors rose after $d$ and names an inaccessible telemetry archive. The temporal association is represented; missing infrastructure evidence is at best traceable. Direct causal attribution is not licensed.
-\item \textbf{Bounded recovery.} An authorized telemetry query retrieves event timing and deployment records. The formerly reconstructible data dependencies become preserved in the expanded operative representation. Recovery of records does not itself establish causation or authorize a production rollback.
+\item \textbf{Initial projection.} A summary reports that errors rose after \(d\) and names a telemetry archive that the assistant cannot currently access. The temporal association is represented. Assume the archive contains event-order records, its pointer adequately attributes them, and no permitted alternative recovery exists. The missing event-order distinction is traceable; direct causal attribution is not licensed.
+\item \textbf{Regime change and bounded recovery.} A grant makes a bounded query to those records permitted and, under the assumed archive service, guarantees access. The previously traceable event-order dependency becomes reconstructible under the changed regime, before the source contents are retrieved. Successful retrieval then makes the relevant event-order and deployment records preserved in the expanded representation. Recovery of these records does not itself establish causation or authorize a production rollback.
 \item \textbf{Incorrect status assessment.} The assistant mistakenly classifies infrastructure history as preserved because the summary says there were no relevant alerts. A subsequent check reveals that monitoring was disabled. The assessed status was stronger than the actual support; faithful policy execution based on that assessment cannot certify the earlier conclusion. The system should reopen the diagnosis.
 \item \textbf{Unresolved selector.} Deployment and dependency-outage evidence overlap, but available records cannot discriminate their causal contributions. The event observations can be preserved while the causal selector remains unsupported. A qualified response or reversible diagnostic test is preferable to an unqualified root-cause claim.
 \item \textbf{Separate action authority.} An incident policy may permit a reversible mitigation without settling the cause. Record observed evidence, assessed dependency status, policy-prescribed response, and the action actually selected as separate things.
 \end{enumerate}
 
 Status is query-, regime-, and time-relative. Newly discovered dependencies can make a previous assessment invalid even if the eventual answer happens to be correct. This example illustrates intended governance behavior; it does not demonstrate reliable status detection or prove that an implementation follows its policy.
+\subsection{Summary of Behavioral Modes}
+
+The cases distinguish ordinary correction from representation expansion, conditional decision, accountable tracing and withholding the requested form. The incident illustrates how both regime and representation changes can alter the same dependency's status. The common requirement is to match the operation to its current support, not to favor either blanket abstention or direct action.
+
 \section{Applications}
 
 Dependency status can be used as a design and evaluation lens for several AI reasoning, safety, and security problems.
@@ -1701,7 +1701,7 @@ How should the remaining dependency status govern inference, reconstruction, qua
 
 Across these traditions, the closest common point is query-relative sufficiency. The contribution here is not another general result that compression can destroy task-relevant information. It is an operational interface for what follows: dependency status records whether required support is directly preserved, boundedly reconstructible, attributable but unavailable, or opaque, and binds those conditions to different epistemic operations and response forms.
 
-Bruhacs provides an especially close exact-sufficiency baseline by characterizing the invariants, selectors, and operators that must survive projection for a task, together with limits on task-blind reconstruction across heterogeneous targets~\cite{Bruhacs2026Projection,Bruhacs2026Hidden,Bruhacs2026Limits}. The present framework addresses the bounded-reasoner regime in which that threshold is not met or cannot be established. It asks what continuation remains licensed rather than supplying another criterion for exact recovery.
+A close related draft by Bruhacs addresses task-relative sufficiency through the descent of task-relevant invariants, selectors and operators under projection~\cite{Bruhacs2026Projection}; related preprints examine hidden support and limits on inference across targets~\cite{Bruhacs2026Hidden,Bruhacs2026Limits}. The present framework addresses what a bounded reasoner may infer or do when exact support is unavailable or cannot be established. The operational contribution does not require novelty for the underlying quotient construction.
 
 Swanson's distinction between target formation and subsequent rendering, and the associated analysis of bounded carriers, helps separate what was excluded from the modeled target from what was lost in its operative representation~\cite{Swanson2026Monist,Swanson2026Carriers}. The present account uses that distinction operationally: different repairs are required for an inadequate target boundary and an inadequate projection, and neither informational repair by itself establishes operational permission.
 
@@ -1805,7 +1805,7 @@ In particular, it does not:
     \item guarantee that the system has discovered every dependency, stakeholder, constraint, alternative method, or intended use relevant to the query.
 \end{itemize}
 
-These limitations are not defects of the account. They follow from projection and from the developmental incompleteness of practical reasoning. A system may faithfully govern the dependency structure it currently represents while still failing to notice a material relationship. Newly discovered constraints can revise that structure and should continue to govern later reasoning while they remain materially operative and legitimately retained. This does not imply that discovery can ever be complete or that discovered state must be retained permanently. A system may likewise preserve and correctly execute a reasoning procedure while failing to represent a condition that limits when that procedure is applicable.
+The scope of the account follows from projection and incomplete dependency discovery. A system can govern the dependencies it represents while missing a material relationship. Later discovery can revise the operative structure; the discovered constraint should remain attached while it is material and legitimately retained. A retained procedure may likewise omit its original applicability conditions.
 
 \subsection{Dependence on Representation}
 
@@ -1934,7 +1934,7 @@ Lorand Bruhacs.
 \bibitem{Bruhacs2026Projection}
 Lorand Bruhacs.
 \newblock Task-Sufficient Inference and Explanation: Reasoning Under Projection.
-\newblock Draft preprint, 2026.
+\newblock Draft preprint, March 19, 2026. \url{https://philarchive.org/archive/BRUTIA-9}.
 
 \bibitem{Clarke2000CEGAR}
 Edmund M. Clarke, Orna Grumberg, Somesh Jha, Yuan Lu, and Helmut Veith.
@@ -1950,11 +1950,6 @@ Patrick Cousot and Radhia Cousot.
 Ronald Fagin and Joseph Y. Halpern.
 \newblock Belief, Awareness, and Limited Reasoning.
 \newblock {\em Artificial Intelligence}, 34(1):39--76, 1987.
-
-\bibitem{Fist2026}
-Tim Fist, Saif Khan, Tao Burga, Arthur Tellis, Ben Schifman, Jonah Weinbaum, and Olivia Scharfman.
-\newblock How Should the US Prepare for Increasingly Automated AI R\&D? 23 Low-Regret Policy Recommendations.
-\newblock Institute for Progress, August 6, 2026.
 
 \bibitem{GeifmanElYaniv2017}
 Yonatan Geifman and Ran El-Yaniv.
@@ -2007,11 +2002,6 @@ Leonid Libkin.
 \newblock Certain Answers as Objects and Knowledge.
 \newblock \emph{Artificial Intelligence}, 232:1--19, 2016.
 \newblock doi:10.1016/j.artint.2015.11.004.
-
-\bibitem{LostProjection2026}
-Anonymous authors.
-\newblock Lost in Projection: The Geometric Orthogonality of LLM Assessment and Reasoning.
-\newblock ACL ARR 2026 May submission, OpenReview, 2026.
 
 \bibitem{Manakul2023}
 Potsawee Manakul, Adian Liusie, and Mark J. F. Gales.
