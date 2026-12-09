@@ -223,7 +223,7 @@ Projection may likewise preserve procedures rather than only observable features
 
 Projection determines which distinctions remain identifiable in the representation. The existence of a decoder does not establish that a bounded reasoner has a permitted procedure for applying it; Section~\ref{sec:dependency-thin-waist} develops that operational distinction.
 
-In this paper, projection refers specifically to transformations that induce non-trivial equivalence classes over the underlying state space: distinct states in $S$ are mapped to the same representation in $R$.
+Here a projection is a map that may identify distinct underlying states. Query-relative loss occurs when one of its fibers contains states requiring different answers; an identity map is a limiting case with no such collapse.
 
 The analysis is relative to a given projection $P$. A query may fail to be identifiable under one representation while becoming identifiable under a richer or differently structured representation. For example, a log summary may preserve that an outage occurred while losing the event ordering needed for root-cause analysis. A retrieval result may preserve a citation identifier while omitting the source passage needed to verify the claim. A risk score may preserve a ranking while losing the distinction between reversible and irreversible failures. These projections are useful, but they are not equally admissible for every downstream query.
 
@@ -231,7 +231,7 @@ In practice, however, reasoning systems often operate under fixed or externally 
 
 \subsection{Equivalence Classes and Collapse of Distinction}
 
-Because projection is many-to-one, it induces equivalence classes over the original state space. Distinct underlying states become indistinguishable once projected into the representation.
+A projection induces equivalence classes over the original state space. Where it is many-to-one, distinct states become indistinguishable in the representation.
 
 This means that some distinctions present in the original system may no longer be available to the reasoning process through the current representation. For the query being asked, those distinctions are not merely hidden within the representation; they are unavailable unless additional assumptions, structure, or observations are introduced.
 
@@ -364,15 +364,7 @@ and
 
 Structural evaluation is concerned with this orthogonal dimension: whether the operation producing the answer was licensed by the support available to the reasoner, not merely whether the realized proposition happened to be true.
 
-Confidence describes a reasoner's degree of belief, not whether its operative information basis determines the answer. A reasoner may lack confidence despite sufficient information, or be confident despite two compatible states requiring different answers. Neither a confidence report nor a decoded assessment signal is itself evidence that the missing distinction is available. Therefore,
-
-\[
-\boxed{
-\text{dependency status}
-\neq
-\text{confidence}.
-}
-\]
+Confidence describes a reasoner's degree of belief, not whether its operative information basis determines the answer. A reasoner may lack confidence despite sufficient information, or be confident despite two compatible states requiring different answers. Neither a confidence report nor a decoded assessment signal is itself evidence that the missing distinction is available.
 
 Confidence may help select among already admissible response forms or express uncertainty within one of them, but it cannot enlarge the admissible set or convert a non-identifiable dependency into preserved or reconstructible support.
 
@@ -652,7 +644,7 @@ Attribution becomes status-resolving only when recovery is unavailable. Accordin
 The attribution criterion is supplied independently as part of the declared regime and without reference to \(\kappa_{\eta}\) or \(\lambda_{\eta}\). A condition is attributable when the operative representation preserves a typed identity or relation that localizes the missing dependency's source, object, or governing role sufficiently to distinguish that dependency from an unspecified absence and to preserve an accountable relation for possible follow-up. This structure may enable inspection, retrieval, routing, contestation, or audit when the corresponding capability is available. Attribution does not require the current controller to possess such a capability, and it does not imply that the query-relevant distinction or source content can be recovered.
 
 \paragraph{A finite projection and recovery model.}
-The primitive conditions above can be instantiated rather than stipulated as labels. Fix a finite declared state space \(S\), a projection \(P\), and an observed representation \(r\in R\). For a declared material dependency \(d\), let \(f_d:S\to A_d\) specify the value or relation a proposed operation requires. Write
+The primitive conditions above can be instantiated rather than stipulated as labels. Fix a finite declared state space \(S\), a projection \(P\), and an observed representation \(r\in R\). For a declared material dependency \(d\), let \(f_d:S\to A_d\) specify the value or relation a proposed operation requires. In this simple model, recovery operations reveal information about the initial state rather than changing the target value. Write
 \[
 W_r=\{s\in S:P(s)=r\}.
 \]
@@ -933,7 +925,7 @@ The completeness proposition is a partition characterization: sufficiency and se
 In the finite model, consider three binary licensing tests, specified by their informational requirements. The first asks whether a value can be read directly. The second asks whether a continuation can supply the exact value either directly or after a permitted guaranteeing recovery policy. The third asks whether a continuation can supply that value (possibly after recovery) or, failing that, localize the unresolved dependency in an accountable notice. Their licensing signature is exactly \((\mathbf 1_{E_1},\mathbf 1_{E_2},\mathbf 1_{E_3})\). If all four regions are realized, the signatures are distinct and constant within each region. This verifies both hypotheses for a restricted repertoire; an exact answer after recovery still requires that recovery actually succeed.
 
 \paragraph{A counterexample outside that repertoire.}
-Consider two missing numerical values in the same declared regime, each recoverable by an exact bounded computation. One computation also supplies a verifiable attestation binding the value to its designated issuer; the other cannot establish that attribution, even though the numerical value is determinate. For the operation template \emph{recover the value and certify its designated issuer}, the two conditions have different licenses, but both have base status \(\mathsf R\) for the numerical distinction. The enlarged operation family is not status-sufficient on these conditions. One can preserve an additional provenance qualifier or model the attestation as a separate material dependency with its own query. In the latter case the operation requires both distinctions and their joint support. The counterexample concerns the unrefined interface under an enlarged repertoire, not the conditional proposition.
+Fix one assessment context with hidden bits \(a,b\), each obtainable by a permitted bounded lookup. The first lookup returns \(a\) together with a verifiable attestation from its designated issuer. The second returns the exact value of \(b\) from an independent record but supplies no issuer attestation, and the declared recovery repertoire cannot establish one for \(b\). Let \(x_a,x_b\) be the primitive conditions for these two value dependencies. For the operation template \(o=\emph{recover the value and certify its designated issuer}\), the licenses differ: \(\lambda_\eta(x_a,o)\ne\lambda_\eta(x_b,o)\), although \(\kappa_\eta(x_a)=\kappa_\eta(x_b)=\mathsf R\). The enlarged operation family is not status-sufficient. If all four regions were realized for the three tests above, adding this fourth test yields at least five distinct licensing signatures. One can preserve a provenance qualifier or model issuer attestation as a separate material dependency with its own query. In the latter case the operation requires both distinctions and their joint support. The counterexample limits the unrefined interface under an enlarged repertoire, not the conditional proposition.
 
 For another, less discriminating operation family, the number of statuses a controller must retain can be smaller. Assuming status-sufficiency for that family, use the induced licensing relation from Proposition~\ref{prop:licensing-factorization} to define local status-level equivalence by
 
@@ -1010,16 +1002,6 @@ Thus,
 }
 \]
 
-and
-
-\[
-\boxed{
-\text{safe compression for current control}
-\;\not\Rightarrow\;
-\text{safe compression for destination control}.
-}
-\]
-
 \begin{remark}[Three minimality questions]
 \label{rem:three-minimalities}
 The results distinguish three claims.
@@ -1033,19 +1015,10 @@ The results distinguish three claims.
 
 The status assigned in one assessment context does not certify the status that obtains in another. A destination with different evidence, recovery tools, authority, resource bounds, or query may need to reassess \(\rho_{\eta}\), \(\alpha_{\eta}\), and \(\kappa_{\eta}\). Portable status preservation prevents premature interface-level collapse; it does not replace destination-relative assessment. Preserving the source assessment therefore preserves a claim about the source context, not an entitlement of the destination to exercise the same epistemic operations: destination-relative status depends on what support is actually observable or boundedly recoverable in the destination representation and regime.
 
-The portable quotient prevents interface-level compression that would erase a distinction used by an intended recipient. It does not certify that the source's assessment is valid for that recipient.
 
 Combination may also change the destination evidence state itself. Two representations that independently leave a dependency unreconstructible may jointly expose enough relational structure to reconstruct it, even though neither source assessment is strengthened or rewritten. Thus conservative preservation of source-relative status does not imply invariance of destination-relative inferential capacity; composition may require reassessment because it can reveal distinctions unavailable in either input alone.
 
-\[
-\boxed{
-\text{source-status preservation}
-\not\Rightarrow
-\text{destination inferential invariance}.
-}
-\]
-
-In information-theoretic language, the ladder distinguishes different kinds of information support after projection. Preserved distinctions remain directly encoded in $R$. Reconstructible distinctions are recoverable by a bounded decoding or derivation procedure from $R$. Traceable distinctions retain attributable structure---such as provenance, dependency relations, source identities, packaged artifacts, or pointers---without preserving or boundedly recovering enough query-relevant structure to reconstruct the distinction required by the claim. Opaque distinctions are absent even as auditable dependencies. The ladder therefore separates having information about a dependency from having enough information to recover the distinction on which the claim depends.
+An attributable relation is information about a dependency, not necessarily enough information to answer its query.
 
 \begin{figure}[ht]
 \centering
@@ -1188,7 +1161,7 @@ Real systems may attach qualifiers such as probabilistic, partial, prior-depende
 
 \section{From Dependency Status to Licensed Epistemic Operation}
 
-Because admissibility constrains epistemic operation, dependency status determines not only what claims may be presented as supported but what operations may legitimately precede or replace such a claim. Preserved support may license direct inference; reconstructible support may license a bounded reconstruction followed by inference; traceable support may license retrieval, routing, qualification, or explicit dependency marking; and opaque support may require representation expansion, deferral, or refusal of the requested form. A proposed action or continuation must additionally satisfy the operational validity conditions of the declared regime. The framework therefore governs both the epistemic operation used to obtain or communicate a result and, separately, whether an associated continuation is operationally permitted.
+Dependency status constrains the epistemic operations available before, instead of, or after a direct answer. Preserved support may license inference; reconstructible support may license a bounded reconstruction; traceable support may license targeted inquiry or an accountable notice. Opaque support may warrant representation expansion or a qualified response without targeting an unidentified source. The associated continuation must separately satisfy the regime's operational-validity conditions.
 
 \begin{definition}[Unsupported promotion]
 \label{def:unsupported-promotion}
@@ -1196,15 +1169,6 @@ An \emph{unsupported promotion} occurs when a reasoning process treats a weaker,
 \end{definition}
 
 The three structural requirements act as controls against this common failure mechanism. Observability helps expose candidate promotions, bounded correction prevents hidden strengthening during repair, and non-collapse prevents support from being transferred illegitimately across representational roles or levels.
-
-Schematically,
-\[
-\boxed{
-\text{weaker or differently typed support}
-\;\not\Rightarrow\;
-\text{stronger epistemic license}.
-}
-\]
 
 Several recurrent failures are instances of this pattern:
 \[
@@ -1289,20 +1253,6 @@ The same distinction governs stopping. When a terminal response is admissible, s
 
 At portfolio scale, several active questions or failures may therefore contribute policy-relevant pressure toward examination of one shared dependency. Such aggregation may affect attention and investigation priority, but it does not strengthen the dependency's epistemic status, establish operational permission or authority, or automatically resolve the affected items if that dependency is later corrected.
 
-Accordingly,
-
-\[
-\boxed{
-\text{admissibility}
-\neq
-\text{selection}
-\neq
-\text{budget allocation}.
-}
-\]
-
-Admissibility bounds the available choice set. Selection and budget policies prescribe which admissible continuation should be taken and how long inquiry should continue. Actual system behavior may comply with or depart from that prescription. The framework therefore does not prescribe either immediate abstention or indefinite investigation.
-
 Classification is likewise not compulsion. The framework may classify an operation as admissible or inadmissible without guaranteeing that a reasoner will comply. An implementation may merely report the classification, encourage compliance through prompting, record violations for audit, gate selected transitions, or enforce the constraint mechanically. These are different governance strengths. The operation actually selected must therefore remain distinct from the policy-prescribed operation, the dependency-status assessment, and the admissible set induced by that assessment.
 
 Respecting these constraints does not make reasoning systems infallible. When the relevant dependencies and failures are observable, the constraints can make unsupported claims, ambiguity, and correction boundaries easier to identify, and can distinguish decisions under non-identifiability from inferred conclusions. They do not ensure that every missing dependency or violation is detected.
@@ -1380,7 +1330,7 @@ The purpose of this section is not to specify a complete runtime protocol, evalu
 
 Status assessment requires its own evidence. A directly readable value and a permitted guaranteeing recovery policy are positive witnesses for direct availability and bounded recovery, respectively. Attribution requires an adequate typed relation. Establishing that no guaranteeing policy exists may require exhaustion or exclusion of alternatives in a declared model; an unsuccessful lookup alone does not establish it. Failure to find a witness must not be promoted to proof of unavailability or opacity.
 
-An assessment may therefore remain unresolved. One optional representation is a nonempty set \(K_\eta(d)\subseteq\Sigma\) containing the statuses still compatible with the available assessment evidence, under explicit assumptions. A singleton records a resolved classification; an unknown classification is not a fifth semantic status. With direct availability excluded and attribution established, but recovery unresolved, \(\{\mathsf R,\mathsf T\}\) records the remaining possibilities (assuming attribution would be adequate in the residual case). A conservative policy for a consequential operation may require support and validity across all compatible assessments, including their joint witnesses. This limits the claim about what is licensed; it does not assert that the actual status is the weakest possibility. Separately supported inquiry, conditional response or preparation can remain admissible. Enumerating the compatible assessments or certifying their completeness is a separate problem.
+An assessment may therefore remain unresolved. One optional representation is a nonempty set \(K_\eta(d)\subseteq\Sigma\) of statuses compatible with the available assessment evidence, under explicit assumptions. The single-status reporting notation above applies to a resolved or asserted class; uncertainty about that class should not be silently replaced by a singleton. With direct availability excluded and attribution established, but recovery unresolved, \(\{\mathsf R,\mathsf T\}\) records the remaining possibilities (assuming attribution would be adequate in the residual case). A conservative policy may require the same proposed consequential continuation, including any recovery policy it commits to, to be supported and valid across all compatible support assessments. This limits the claimed license; it does not assert that the actual status is the weakest possibility. Separately supported inquiry, conditional response or preparation can remain admissible. Enumerating the compatible assessments or certifying their completeness is a separate problem.
 
 The assessment and its qualifiers should survive reporting whenever they materially affect the license. This is analogous to Swanson's \emph{non-laundering} condition for typed institutional reason-giving~\cite{Swanson2026Typed}: reported grounds should track the grounds doing the decisional work.
 
@@ -1920,19 +1870,7 @@ The practical target is therefore improved diagnostic visibility, not complete l
 
 \section{Conclusion}
 
-Projection-induced non-identifiability is familiar. The contribution of this paper is the operational structure placed after it:
-
-\[
-\boxed{
-\text{projection}
-\rightarrow
-\text{dependency status}
-\rightarrow
-\text{licensed epistemic operation}
-\rightarrow
-\text{response or action}.
-}
-\]
+Projection-induced non-identifiability is familiar. The contribution of this paper is the operational interface placed after it.
 
 The gated recovery--attribution construction proposes four base statuses. The factorization and separation propositions explain when that interface preserves a declared operation family's licensing behavior and when a portable family prevents further collapse. The finite constructions also show the limits: additional provenance requirements can split a primitive status class, and identical marginal status vectors can conceal different joint recovery capabilities. The contribution is an operational interface with explicit adequacy conditions, not a universal four-class derivation.
 
