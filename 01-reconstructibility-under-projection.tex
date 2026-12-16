@@ -1601,6 +1601,12 @@ This does not mean optimization, prompting, or evaluation are misguided. It mean
 
 The framework draws on several established treatments of reasoning under incomplete or reduced information. Table~\ref{tab:related-work} summarizes the closest comparisons.
 
+Moore's contemporary work on structural admissibility provides a particularly close comparison~\cite{Moore2026Admissibility}. For a fixed deterministic observation map, his binary-predicate descent criterion is the same fibre-constancy condition as the exact-support criterion here, and its invariance under observation-only post-processing follows from the elementary quotient factorization principle. His applications to reward and benchmark proxies and his independently checked finite regional obstruction illustrate why increased optimisation within a fixed information basis cannot guarantee recovery of a distinction that basis erases. The additional question pursued here is what remains licensed when exact support fails or cannot be established: bounded permitted reconstruction, attribution without recovery, qualified inference, and other useful continuations, with operational validity and selection policy assessed separately. The shared factorization result should not be treated as a novel theorem of either framework. Moore's finite certificate construction is not a general detector for implicit neural observation maps, nor evidence that these distinctions predict model behavior.
+
+Gentner's structure-mapping theory of analogy identifies relational organization and higher-order connectedness, rather than mere object resemblance, as central to analogical transfer~\cite{Gentner1983StructureMapping}. An analogy can expose a candidate dependency or map a source inference into a target, but the target-specific grounds, feasible operations and permissions still require assessment. Lorenz and Tull's categorical treatment of causal and compositional abstraction gives a complementary formal precedent: consistency is assessed over specified queries and, in their stronger component-level construction, the corresponding mechanisms~\cite{LorenzTull2026Abstraction}. The present account does not require all representations to preserve every relation or implement a causal model; it asks which operation-relevant distinctions survive for the declared query and regime. Matching a relational pattern, preserving a query's semantics, and licensing a transfer of an inference or operation are distinct achievements.
+
+Recent empirical and architectural work makes this distinction testable. Schug and Lake report failures on isomorphic variations of rule-induction tasks~\cite{SchugLake2026Systematicity}; Freinschlag et al.\ impose symbol-permutation equivariance on recurrent reasoning models~\cite{Freinschlag2026SymbolEquivariance}. The contrast motivates testing whether an operation's reference answer is preserved, appropriately transformed, or undetermined after a representation change, and whether the delivered response follows that relation. Chen et al.\ study the discovery of continuous symmetry groups using flow matching~\cite{Chen2026LieFlow}; a discovered candidate symmetry, however, requires separate verification against the declared query and operation semantics. A response may be consistently wrong, and architectural equivariance under a declared transformation does not ensure query sufficiency or operational permission. These comparisons motivate controlled measurements rather than a claim that the present interface predicts or improves model behavior.
+
 \begin{table}[p]
 \centering
 \footnotesize
@@ -2048,6 +2054,42 @@ Vladimir Vovk, Alex Gammerman, and Glenn Shafer.
 Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii, Yejin Bang, Andrea Madotto, and Pascale Fung.
 \newblock Survey of Hallucination in Natural Language Generation.
 \newblock \emph{ACM Computing Surveys}, 55(12), Article 248, 2023.
+
+\bibitem{Moore2026Admissibility}
+D. Moore.
+\newblock Admissibility defines structural limits on optimisation in artificial intelligence.
+\newblock \emph{Discover Artificial Intelligence}, 6, Article 1267, 2026.
+\newblock \url{https://doi.org/10.1007/s44163-026-02252-6}.
+
+\bibitem{Chen2026LieFlow}
+Y. Chen, J. Y. Park, F. Eijkelboom, J. Yang, J.-W. van de Meent, L. L. S. Wong, and R. Walters.
+\newblock Discovering Symmetry Groups with Flow Matching.
+\newblock \emph{Proceedings of the 43rd International Conference on Machine Learning}, PMLR 306:16295--16323, 2026.
+\newblock \url{https://proceedings.mlr.press/v306/chen26dg.html}.
+
+\bibitem{Gentner1983StructureMapping}
+D. Gentner.
+\newblock Structure-Mapping: A Theoretical Framework for Analogy.
+\newblock \emph{Cognitive Science}, 7(2):155--170, 1983.
+\newblock \url{https://doi.org/10.1207/s15516709cog0702_3}.
+
+\bibitem{LorenzTull2026Abstraction}
+R. Lorenz and S. Tull.
+\newblock Causal and Compositional Abstraction.
+\newblock arXiv:2602.16612, 2026.
+\newblock \url{https://arxiv.org/abs/2602.16612}.
+
+\bibitem{SchugLake2026Systematicity}
+S. Schug and B. M. Lake.
+\newblock Thought without systematicity? Evaluating reasoning models on rule induction tasks.
+\newblock arXiv:2609.13948, 2026.
+\newblock \url{https://arxiv.org/abs/2609.13948}.
+
+\bibitem{Freinschlag2026SymbolEquivariance}
+R. Freinschlag, T. Bertram, E. Kobler, A. Mayr, and G. Klambauer.
+\newblock Symbol-Equivariant Recurrent Reasoning Models.
+\newblock \emph{Proceedings of the 43rd International Conference on Machine Learning}, PMLR 306:31618--31636, 2026.
+\newblock \url{https://proceedings.mlr.press/v306/freinschlag26a.html}.
 
 \end{thebibliography}
 \end{document}
