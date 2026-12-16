@@ -37,6 +37,8 @@ The paper proposes a four-status interface separating direct and bounded recover
 
 \section{Introduction: From Representational Support to Licensed Operation}
 
+The Maya Calendar Round offers a concrete example of why information loss is relative to a question. The paired 260-day and 365-day cycles repeat after 18,980 days~\cite{HistoryCalendar2026}. In a modern remainder model, elapsed day \(t\) is represented by \(P(t)=(t\bmod 260,t\bmod 365)\). The representation determines both cycle phases, but \(t\) and \(t+18{,}980\) have identical represented values and different elapsed times. Without additional constraints or evidence, the same representation suffices for a phase query and fails for a cumulative-time query. Neither the arithmetic nor the historical calendar requires retaining the entire elapsed history. This is a modern formal illustration of a documented calendrical relation, not a claim about the notation or machinery used by Maya practitioners.
+
 AI systems increasingly reason and act from compressed representations: prompts, summaries, retrieved passages, logs, traces, metrics, memories, intermediate reasoning states, and policy artifacts. Such representations may support fluent and locally coherent reasoning while failing to preserve a distinction required by the resulting claim or action. The system can therefore produce an answer that looks well reasoned even though its operative information basis does not determine the conclusion it presents.
 
 This paper develops a conceptual bridge between formal accounts of identifiability and practical concerns in AI reasoning, safety, security, and agentic reliability. Its novelty claim is not that projection can destroy identifiability, sufficiency, or task-relevant information. Those phenomena are well established in statistics, decision theory, abstraction, partial-observation models, and information theory. The additional step taken here is operational: the relation between a claim and its represented support constrains which epistemic operation the reasoner may perform and the form in which its result may be communicated.
@@ -1892,6 +1894,7 @@ The central failure is unsupported promotion: traceability becomes reconstructio
 Dependency status can consequently function as a bounded cybernetic control variable. It allows a reasoner to change its operation as its information basis changes and enables observed failures to motivate targeted representation refinement. It does not guarantee that every material dependency has been discovered, that assessed status is correct, or that a governance procedure can certify its own applicability. Structural reliability under projection is therefore not omniscience. It is the more attainable discipline of keeping unsupported continuation visible, attributable, and correctable where the operative representation permits.
 
 \begin{thebibliography}{99}
+\bibitem{HistoryCalendar2026} B. Cameron. \emph{Operators Before Numbers: A Comparative Model of Material Procedures and Cyclical Time}. History 01-01, research manuscript, 2026.
 
 \bibitem{Blackwell1953}
 David Blackwell.
