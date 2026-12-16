@@ -1599,6 +1599,11 @@ This does not mean optimization, prompting, or evaluation are misguided. It mean
 
 \section{Relation to Existing Frameworks}
 
+The exact-support criterion is a standard instance of query-relative determinacy: database view determinacy requires the query to agree on all instances with the same view~\cite{NashSegoufinVianu2010}. Determinacy is semantic; an executable rewriting in a restricted language is a separate question. Here the analogous additional restrictions concern the permitted recovery procedure, its resources, and verification. Neither the fibre criterion nor its quotient factorization is proposed as new mathematics.
+
+The behavioural quotient is likewise related to strong preservation in abstract interpretation~\cite{RanzatoTapparo2007}. The four-status interface characterizes the declared licensing behaviour only when the stated sufficiency, realization, and separation assumptions hold; it is not a universal four-state theorem. A richer operation repertoire may separate conditions assigned the same base status. In particular, recoveries that are individually bounded can have different resource requirements, incompatible prerequisites, or different authorization and verification conditions. The status classification is gated by recovery and attribution, not a universal ordering of operational value. The mathematical opportunity is to characterize which supplementary recovery and determination information is necessary for sound, useful continuation under composition and changing context, rather than to infer those properties from the four labels alone.
+
+
 The framework draws on several established treatments of reasoning under incomplete or reduced information. Table~\ref{tab:related-work} summarizes the closest comparisons.
 
 Moore's contemporary work on structural admissibility provides a particularly close comparison~\cite{Moore2026Admissibility}. For a fixed deterministic observation map, his binary-predicate descent criterion is the same fibre-constancy condition as the exact-support criterion here, and its invariance under observation-only post-processing follows from the elementary quotient factorization principle. His applications to reward and benchmark proxies and his independently checked finite regional obstruction illustrate why increased optimisation within a fixed information basis cannot guarantee recovery of a distinction that basis erases. The additional question pursued here is what remains licensed when exact support fails or cannot be established: bounded permitted reconstruction, attribution without recovery, qualified inference, and other useful continuations, with operational validity and selection policy assessed separately. The shared factorization result should not be treated as a novel theorem of either framework. Moore's finite certificate construction is not a general detector for implicit neural observation maps, nor evidence that these distinctions predict model behavior.
@@ -2090,6 +2095,18 @@ R. Freinschlag, T. Bertram, E. Kobler, A. Mayr, and G. Klambauer.
 \newblock Symbol-Equivariant Recurrent Reasoning Models.
 \newblock \emph{Proceedings of the 43rd International Conference on Machine Learning}, PMLR 306:31618--31636, 2026.
 \newblock \url{https://proceedings.mlr.press/v306/freinschlag26a.html}.
+
+\bibitem{NashSegoufinVianu2010}
+A. Nash, L. Segoufin, and V. Vianu.
+\emph{Views and Queries: Determinacy and Rewriting}.
+ACM Transactions on Database Systems, 35(3), 2010.
+\url{https://doi.org/10.1145/1806907.1806913}.
+
+\bibitem{RanzatoTapparo2007}
+F. Ranzato and F. Tapparo.
+\emph{Generalized Strong Preservation by Abstract Interpretation}.
+Journal of Logic and Computation, 17(1), 2007.
+\url{https://doi.org/10.1093/logcom/exl035}.
 
 \end{thebibliography}
 \end{document}
