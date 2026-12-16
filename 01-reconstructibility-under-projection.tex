@@ -1599,6 +1599,8 @@ This does not mean optimization, prompting, or evaluation are misguided. It mean
 
 \section{Relation to Existing Frameworks}
 
+Rough set theory supplies another direct precedent~\cite{Pawlak1982}. For a predicate with truth set \(X\subseteq S\), the lower approximation consists of the projection classes contained in \(X\), and the upper approximation consists of the classes intersecting \(X\). Their difference contains exactly the classes on which the predicate is undetermined by the projection. These approximations concern factual determination, not the availability of a permitted recovery procedure or the ability to attribute an unresolved dependency. The four-status interface addresses the latter questions in a declared operating regime and should not be identified with the rough-set truth boundary.
+
 The exact-support criterion is a standard instance of query-relative determinacy: database view determinacy requires the query to agree on all instances with the same view~\cite{NashSegoufinVianu2010}. Determinacy is semantic; an executable rewriting in a restricted language is a separate question. Here the analogous additional restrictions concern the permitted recovery procedure, its resources, and verification. Neither the fibre criterion nor its quotient factorization is proposed as new mathematics.
 
 The behavioural quotient is likewise related to strong preservation in abstract interpretation~\cite{RanzatoTapparo2007}. The four-status interface characterizes the declared licensing behaviour only when the stated sufficiency, realization, and separation assumptions hold; it is not a universal four-state theorem. A richer operation repertoire may separate conditions assigned the same base status. In particular, recoveries that are individually bounded can have different resource requirements, incompatible prerequisites, or different authorization and verification conditions. The status classification is gated by recovery and attribution, not a universal ordering of operational value. The mathematical opportunity is to characterize which supplementary recovery and determination information is necessary for sound, useful continuation under composition and changing context, rather than to infer those properties from the four labels alone.
@@ -2107,6 +2109,12 @@ F. Ranzato and F. Tapparo.
 \emph{Generalized Strong Preservation by Abstract Interpretation}.
 Journal of Logic and Computation, 17(1), 2007.
 \url{https://doi.org/10.1093/logcom/exl035}.
+
+\bibitem{Pawlak1982}
+Z. Pawlak.
+\emph{Rough Sets}.
+International Journal of Computer and Information Sciences, 11, 341--356, 1982.
+\url{https://doi.org/10.1007/BF01001956}.
 
 \end{thebibliography}
 \end{document}
