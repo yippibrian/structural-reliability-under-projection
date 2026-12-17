@@ -37,6 +37,8 @@ The paper proposes a four-status interface separating direct and bounded recover
 
 \section{Introduction: From Representational Support to Licensed Operation}
 
+The Maya Calendar Round offers a concrete example of why information loss is relative to a question. The paired 260-day and 365-day cycles repeat after 18,980 days~\cite{HistoryCalendar2026}. In a modern remainder model, elapsed day \(t\) is represented by \(P(t)=(t\bmod 260,t\bmod 365)\). The representation determines both cycle phases, but \(t\) and \(t+18{,}980\) have identical represented values and different elapsed times. Without additional constraints or evidence, the same representation suffices for a phase query and fails for a cumulative-time query. Neither the arithmetic nor the historical calendar requires retaining the entire elapsed history. This is a modern formal illustration of a documented calendrical relation, not a claim about the notation or machinery used by Maya practitioners.
+
 AI systems increasingly reason and act from compressed representations: prompts, summaries, retrieved passages, logs, traces, metrics, memories, intermediate reasoning states, and policy artifacts. Such representations may support fluent and locally coherent reasoning while failing to preserve a distinction required by the resulting claim or action. The system can therefore produce an answer that looks well reasoned even though its operative information basis does not determine the conclusion it presents.
 
 This paper develops a conceptual bridge between formal accounts of identifiability and practical concerns in AI reasoning, safety, security, and agentic reliability. Its novelty claim is not that projection can destroy identifiability, sufficiency, or task-relevant information. Those phenomena are well established in statistics, decision theory, abstraction, partial-observation models, and information theory. The additional step taken here is operational: the relation between a claim and its represented support constrains which epistemic operation the reasoner may perform and the form in which its result may be communicated.
@@ -1599,6 +1601,13 @@ This does not mean optimization, prompting, or evaluation are misguided. It mean
 
 \section{Relation to Existing Frameworks}
 
+Rough set theory supplies another direct precedent~\cite{Pawlak1982}. For a predicate with truth set \(X\subseteq S\), the lower approximation consists of the projection classes contained in \(X\), and the upper approximation consists of the classes intersecting \(X\). Their difference contains exactly the classes on which the predicate is undetermined by the projection. These approximations concern factual determination, not the availability of a permitted recovery procedure or the ability to attribute an unresolved dependency. The four-status interface addresses the latter questions in a declared operating regime and should not be identified with the rough-set truth boundary.
+
+The exact-support criterion is a standard instance of query-relative determinacy: database view determinacy requires the query to agree on all instances with the same view~\cite{NashSegoufinVianu2010}. Determinacy is semantic; an executable rewriting in a restricted language is a separate question. Here the analogous additional restrictions concern the permitted recovery procedure, its resources, and verification. Neither the fibre criterion nor its quotient factorization is proposed as new mathematics.
+
+The behavioural quotient is likewise related to strong preservation in abstract interpretation~\cite{RanzatoTapparo2007}. The four-status interface characterizes the declared licensing behaviour only when the stated sufficiency, realization, and separation assumptions hold; it is not a universal four-state theorem. A richer operation repertoire may separate conditions assigned the same base status. In particular, recoveries that are individually bounded can have different resource requirements, incompatible prerequisites, or different authorization and verification conditions. The status classification is gated by recovery and attribution, not a universal ordering of operational value. The mathematical opportunity is to characterize which supplementary recovery and determination information is necessary for sound, useful continuation under composition and changing context, rather than to infer those properties from the four labels alone.
+
+
 The framework draws on several established treatments of reasoning under incomplete or reduced information. Table~\ref{tab:related-work} summarizes the closest comparisons.
 
 Moore's contemporary work on structural admissibility provides a particularly close comparison~\cite{Moore2026Admissibility}. For a fixed deterministic observation map, his binary-predicate descent criterion is the same fibre-constancy condition as the exact-support criterion here, and its invariance under observation-only post-processing follows from the elementary quotient factorization principle. His applications to reward and benchmark proxies and his independently checked finite regional obstruction illustrate why increased optimisation within a fixed information basis cannot guarantee recovery of a distinction that basis erases. The additional question pursued here is what remains licensed when exact support fails or cannot be established: bounded permitted reconstruction, attribution without recovery, qualified inference, and other useful continuations, with operational validity and selection policy assessed separately. The shared factorization result should not be treated as a novel theorem of either framework. Moore's finite certificate construction is not a general detector for implicit neural observation maps, nor evidence that these distinctions predict model behavior.
@@ -1885,6 +1894,7 @@ The central failure is unsupported promotion: traceability becomes reconstructio
 Dependency status can consequently function as a bounded cybernetic control variable. It allows a reasoner to change its operation as its information basis changes and enables observed failures to motivate targeted representation refinement. It does not guarantee that every material dependency has been discovered, that assessed status is correct, or that a governance procedure can certify its own applicability. Structural reliability under projection is therefore not omniscience. It is the more attainable discipline of keeping unsupported continuation visible, attributable, and correctable where the operative representation permits.
 
 \begin{thebibliography}{99}
+\bibitem{HistoryCalendar2026} B. Cameron. \emph{Operators Before Numbers: A Comparative Model of Material Procedures and Cyclical Time}. History 01-01, research manuscript, 2026.
 
 \bibitem{Blackwell1953}
 David Blackwell.
@@ -2090,6 +2100,24 @@ R. Freinschlag, T. Bertram, E. Kobler, A. Mayr, and G. Klambauer.
 \newblock Symbol-Equivariant Recurrent Reasoning Models.
 \newblock \emph{Proceedings of the 43rd International Conference on Machine Learning}, PMLR 306:31618--31636, 2026.
 \newblock \url{https://proceedings.mlr.press/v306/freinschlag26a.html}.
+
+\bibitem{NashSegoufinVianu2010}
+A. Nash, L. Segoufin, and V. Vianu.
+\emph{Views and Queries: Determinacy and Rewriting}.
+ACM Transactions on Database Systems, 35(3), 2010.
+\url{https://doi.org/10.1145/1806907.1806913}.
+
+\bibitem{RanzatoTapparo2007}
+F. Ranzato and F. Tapparo.
+\emph{Generalized Strong Preservation by Abstract Interpretation}.
+Journal of Logic and Computation, 17(1), 2007.
+\url{https://doi.org/10.1093/logcom/exl035}.
+
+\bibitem{Pawlak1982}
+Z. Pawlak.
+\emph{Rough Sets}.
+International Journal of Computer and Information Sciences, 11, 341--356, 1982.
+\url{https://doi.org/10.1007/BF01001956}.
 
 \end{thebibliography}
 \end{document}
