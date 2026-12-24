@@ -1,5 +1,9 @@
 # Structural Reliability Under Projection
 
+## A worked example
+
+[What Must a Panel Remember?](https://github.com/yippibrian/reasoning_bundle_reasoning/blob/487e6dfc15f1c03c08c3c749df4676fac964ff0a/research/panel-companion/companion.pdf) follows two paths through a changing network. The same record can settle connectivity and leave the direction of travel unknown. The standalone paper uses this example to distinguish an available inspection from guaranteed recovery.
+
 AI systems can fail not only because they reason incorrectly, but because they reason from compressed representations that no longer preserve the distinctions required by the claim, explanation, decision, or action being produced.
 
 For example, an incident summary may identify a log archive without containing the event sequence needed to establish a cause. Retrieving the records can improve the evidence, but the records do not by themselves authorize a rollback. The assistant can still summarize known facts and prepare a conditional investigation plan while an action remains pending. This hypothetical example illustrates the difference between evidence, permission, and useful continuation.
