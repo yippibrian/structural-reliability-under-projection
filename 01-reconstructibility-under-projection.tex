@@ -1591,6 +1591,25 @@ Standard evaluation may reward correct-looking answers even when the representat
 
 These applications are not offered as evidence that the underlying domains share one ontology or that their established methods can be replaced by a single taxonomy. Their commonality is narrower and operational. Each contains a boundary at which a projected representation supplies support for a downstream claim, procedure, or action; each therefore requires some way to distinguish direct availability, bounded recovery, attributable but unavailable support, and opacity. Dependency status functions as a thin waist precisely because the representations above it and the workflows below it may remain domain-specific while sharing a small vocabulary for preventing unsupported promotion across that boundary.
 
+\subsection{When a complete connectivity record loses the answer}
+
+Consider two lanes with entrances on the left and exits on the right. One switch opens both lanes. A
+contractor records, for every possible purchase, which endpoints are connected after ignoring direction.
+The record answers an undirected connectivity question exactly. Now require passage from left to right on
+both lanes.
+
+One compatible installation points both lanes forward. Another points both backward. Buying the switch
+works in the first and fails in the second. Even the entire purchase-indexed record leaves these
+installations indistinguishable. Repeating that query cannot repair the loss. If the two installations
+exhaust the possibilities, one reliable observation of the upper arrow distinguishes them. If directions
+vary independently, the same observation leaves the lower lane unresolved.
+
+This example isolates the role of the compatibility set in bounded recovery. The observation suffices
+only under the stated restriction and only if a permitted inspection can return it within the bound on
+every branch. Learning the installation still leaves permission to operate it as a separate question.
+\href{https://github.com/yippibrian/reasoning_bundle_reasoning/blob/487e6dfc15f1c03c08c3c749df4676fac964ff0a/research/panel-companion/companion.pdf}{\emph{What
+Must a Panel Remember?}} develops the network model and its composition rules.
+
 \section{Why Existing Methods Can Miss This Failure}
 
 Existing methods can improve performance within a representation without testing whether the representation preserves the distinctions required by the query. Optimization can improve a proxy while hiding loss of task-relevant structure. Prompting can make reasoning more detailed without verifying that the needed dependency is represented. Evaluation can reward a plausible answer while failing to test whether a determinate answer was identifiable from the available evidence.
